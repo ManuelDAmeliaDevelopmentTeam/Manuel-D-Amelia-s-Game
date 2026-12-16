@@ -1,0 +1,72 @@
+{
+  "_doc": "Copione del video introduttivo (scena 'intro', file game/scenes/intro_scene.py). Fasi: call1 -> dario_thought -> abduction -> call2 -> outro -> card. Ogni riga di call1/call2/outro: {speaker, text, sfx?, side?, mark?, event?} oppure riga di sistema {system, leave?, sfx?}. 'side' = 'manuel' | 'bounty' (colora la tile del parlante). 'event' = 'vs' (banner scontro) | 'solo' (resta solo Manuel). 'mark' = 'dario_tense'. Il rapitore NON deve mai essere chiamato per nome: è mascherato.",
+  "call_title": "# call-vocale  \u2022  Server di Manuel D'Amelia",
+  "call1": [
+    {"speaker": "manuel_damelia", "text": "Buonasera a tutti! Pronti per la reaction di stasera? Il mio server è carico a mille!"},
+    {"speaker": "manueltrack", "text": "Ciaooo a tuttiii! *AIRHORN*", "sfx": "airhorn"},
+    {"speaker": "fabeeo", "text": "BIG YAHU!! Oggi su Minecraft ho costruito una torre alta quanto il Vesuvio!", "sfx": "big_yahu"},
+    {"speaker": "leo", "text": "Io stasera faccio Fortnite con la Principessa Pesce sulla spalla, come sempre."},
+    {"speaker": "nadir", "text": "Ho appena consegnato un montaggio da quaranta minuti. Ho gli occhi quadrati, ragazzi."},
+    {"speaker": "nova", "text": "Io ho spedito la chitarra e ora sono al verde... ma sono felicissimo!"},
+    {"speaker": "sandy", "text": "Ho preparato le lasagne per tutti! Garfield approva e il comitato centrale pure."},
+    {"speaker": "karl", "text": "Io rivedo l'ultimo film Marvel. Per il LARP bisogna studiare!"},
+    {"speaker": "dario", "text": "Io sto fixando un bug da tre giorni... poi stasera Valorant."},
+    {"speaker": "jacopo", "text": "Ho registrato un video su un gioco assurdo, vi mando il link dopo!"},
+    {"speaker": "shoy", "text": "Tutto tranquillo. Zero drammi, come sempre."},
+    {"speaker": "lolluz", "text": "Stasera just chatting con gli amici. Siete tutti invitati!"},
+    {"speaker": "sardina", "text": "Ragazzi, scusate, ma devo dirlo: Ruggio oggi è troppo bello! Sembra uscito da una copertina di rivista, sto per svenire!", "sfx": "parry"},
+    {"speaker": "ruggio", "text": "(Voce DMAX) Ahahah Sardi, sei la solita! Dai che mi fai arrossire davanti a tutti!", "mark": "dario_tense"},
+    {"speaker": "sardina", "text": "Arrossisci pure, ti sta benissimo! Ruggio, il mio eroe!"}
+  ],
+  "dario_thought": "Quanto mi dà fastidio... e quanto è bella Sardina... Devo trovare un modo per avvicinarmi a lei.",
+  "abduction": {
+    "captions": [
+      [0.3, 3.6, "Quella stessa notte..."],
+      [4.0, 5.2, "Un'ombra alle sue spalle..."],
+      [6.0, 10.6, "Una figura mascherata la porta via!"],
+      [10.8, 14.4, "Verso il Castello di Predappio!"]
+    ],
+    "shouts": [
+      [5.1, 6.3, "AAAH!"],
+      [6.3, 9.4, "CHI SEI?! LASCIAMI!"]
+    ],
+    "card": "CASTELLO DI PREDAPPIO"
+  },
+  "call2": [
+    {"speaker": "manuel_damelia", "text": "Ehi... ma Sardina? Sardina?! Non risponde più, il suo microfono è muto!"},
+    {"speaker": "nova", "text": "Ha chiuso la chiamata di colpo. Qui c'è qualcosa che non quadra!"},
+    {"speaker": "ruggio", "text": "(Voce DMAX) Ma come?! Rideva con me fino a un secondo fa! Dov'è finita?!"},
+    {"speaker": "karl", "text": "Scommetto che è colpa del server di Manuel! Là dentro è tutto un caos!", "side": "bounty"},
+    {"speaker": "lolluz", "text": "Cosa?! Il Server di Manuel D'Amelia è il migliore di sempre, punto!", "side": "manuel"},
+    {"speaker": "nadir", "text": "Ma figurati! Il Bounty è un'altra categoria: stile, editor e community!", "side": "bounty"},
+    {"speaker": "fabeeo", "text": "BIG YAHU per il Server di Manuel D'Amelia!! Vinciamo noi!", "side": "manuel", "sfx": "big_yahu"},
+    {"speaker": "leo", "text": "Bounty! E la Principessa Pesce ha già votato!", "side": "bounty"},
+    {"speaker": "nova", "text": "Io sto con Manuel. Da noi almeno le chitarre arrivano a destinazione!", "side": "manuel"},
+    {"speaker": "sandy", "text": "Bounty. Garfield ha parlato e Garfield non sbaglia mai.", "side": "bounty"},
+    {"speaker": "jacopo", "text": "Il Mondo di Manuel D'Amelia e basta!", "side": "manuel"},
+    {"speaker": "ruggio", "text": "(Voce DMAX) Bounty fino alla fine, fratelli!", "side": "bounty"},
+    {"speaker": "shoy", "text": "Manuel. E ora fate silenzio, ma proprio tutti.", "side": "manuel"},
+    {"speaker": "manueltrack", "text": "*VINE BOOM* Litigate litigate litigateee!", "sfx": "vine_boom", "event": "vs"},
+    {"speaker": "manuel_damelia", "text": "Ragazzi, aspettate! Non è il momento di litigare, Sardina è sparita!"},
+    {"system": "Karl ha lasciato la chiamata", "leave": "karl", "sfx": "hit"},
+    {"system": "Nadir ha lasciato la chiamata", "leave": "nadir", "sfx": "hit"},
+    {"system": "Leo ha lasciato la chiamata", "leave": "leo", "sfx": "hit"},
+    {"system": "Sandy ha lasciato la chiamata", "leave": "sandy", "sfx": "hit"},
+    {"system": "Ruggio ha lasciato la chiamata", "leave": "ruggio", "sfx": "hit"},
+    {"system": "Lolluz ha lasciato la chiamata", "leave": "lolluz", "sfx": "hit"},
+    {"system": "Fabeeo ha lasciato la chiamata", "leave": "fabeeo", "sfx": "hit"},
+    {"system": "Nova ha lasciato la chiamata", "leave": "nova", "sfx": "hit"},
+    {"system": "Jacopo ha lasciato la chiamata", "leave": "jacopo", "sfx": "hit"},
+    {"system": "Shoy ha lasciato la chiamata", "leave": "shoy", "sfx": "hit"},
+    {"system": "Manueltrack ha lasciato la chiamata", "leave": "manueltrack", "sfx": "bruh"}
+  ],
+  "outro": [
+    {"speaker": "manuel_damelia", "text": "...Se ne sono andati tutti. La nostra compagnia si è spezzata per colpa di una faida assurda.", "event": "solo"},
+    {"speaker": "manuel_damelia", "text": "Ma Sardina è in pericolo, e io non la lascio sola!"},
+    {"speaker": "manuel_damelia", "text": "Riunisco tutti i miei amici, uno per uno, e sconfiggiamo chi l'ha rapita! Si parte da Rieti!", "sfx": "clear"}
+  ],
+  "card": {
+    "title": "LA COMPAGNIA DEVE RIUNIRSI",
+    "subtitle": "Mondo 1: Rieti  \u2022  L'avventura comincia!"
+  }
+}

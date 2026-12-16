@@ -1,0 +1,81 @@
+{
+  "cutscenes": {
+    "intro_story": [
+      {
+        "speaker": "manuel_damelia",
+        "title": "PROLOGO: LA FAIDA DISCORD",
+        "text": "Ciao a tutti! Sono Manuel D'Amelia da Rieti! Tutto è iniziato nel mio Server Discord dove tutti e 14 ci siamo conosciuti..."
+      },
+      {
+        "speaker": "manueltrack",
+        "title": "PROLOGO: BOUNTY VS SERVER DI MANUEL",
+        "text": "*BABY VOICE* Poi c'è stata la faida contro BOUNTY di Ruggio e Nadir! Sandy, Sardina, Dario, Nadir, Ruggio, Leo e Karl stavano col Bounty... noi altri con Manuel! *AIRHORN*"
+      },
+      {
+        "speaker": "ruggio",
+        "title": "PROLOGO: IL RAPIMENTO A PREDAPPIO",
+        "text": "(Voce DMAX) Ma proprio quando io e Sardina ridevamo con le nostre battute scherzose, un misterioso figuro incappucciato l'ha rapita in un Castello a Predappio! Anche Dario è sparito nel nulla..."
+      },
+      {
+        "speaker": "manuel_damelia",
+        "title": "LA COMPAGNIA RIUNITA!",
+        "text": "Basta litigare per i server!! Come nel Signore degli Anelli, andrò in tutti i 12 mondi a riunire la squadra per salvare la nostra Principessa Sardina! Si parte!"
+      }
+    ],
+    "world_clear_1": [
+      {"speaker": "manueltrack", "text": "*BABY VOICE* Grande Manuel!! Mi hai sbloccato! Ora tocca a me guidare la squadra a Como con la mia Soundboard!!"}
+    ],
+    "world_clear_2": [
+      {"speaker": "sandy", "text": "Eccomi tesoro! Lasciamo da parte la faida Bounty, si va nella mia Tel Aviv Rossa e Arcobaleno a prendere Leo!"}
+    ],
+    "world_clear_3": [
+      {"speaker": "leo", "text": "Aò fra! Io e la Principessa Pesce siamo pronti! Ora tocca a me attraversare le paludi romane!"}
+    ],
+    "world_clear_4": [
+      {"speaker": "nadir", "text": "Salam alaikum ragazzi! Qui a Ravenna rimetto insieme i pezzi: è il mio turno di correre verso Nova!"},
+      {"speaker": "sardina", "text": "[Lettera di Sardina via FCY Radio]: Ragazzi non mollate! Qui a Predappio il mio rapitore sa troppe cose su Valorant e Fortnite... presto vi raggiungo!"}
+    ],
+    "world_clear_5": [
+      {"speaker": "nova", "text": "400K iscritti pronti a spaccare lo Stretto di Messina! La mia chitarra da 500€ aprirà la strada verso Napoli!"}
+    ],
+    "world_clear_6": [
+      {"speaker": "fabeeo", "text": "BIIIIIG YAHUUUUUU!! Tocca a Napoli e ai cubi Minecraft! Guagliù, vi porto io da Lolluz!"}
+    ],
+    "world_clear_7": [
+      {"speaker": "lolluz", "text": "Che spettacolo vecio! Ora passo io davanti negli studi Just Chatting del Veneto!"}
+    ],
+    "world_clear_8": [
+      {"speaker": "shoy", "text": "...Restate calmi. Ora guido io la traversata nella notte più tuff d'Italia. Verso Karl!"},
+      {"speaker": "sardina", "text": "[Messaggio segreto di Sardina]: Aiuto Ruggio... il castello di Predappio è pieno di monitor pieni di codice!"}
+    ],
+    "world_clear_9": [
+      {"speaker": "karl", "text": "Lo scudo LARP di Marvel non arretra mai! In Sicilia apriamo il varco verso la Sardegna di Jacopo!"}
+    ],
+    "world_clear_10": [
+      {"speaker": "jacopo", "text": "Eia! Nessun livello ci ferma! Ora corro io sulla Costa Smeralda per trovare il pezzo da novanta: Ruggio!"}
+    ],
+    "world_clear_11": [
+      {"speaker": "ruggio", "text": "(Voce DMAX) IL TITANO DELL'ITIS È SCESO IN CAMPO! Supero le mie prove Calisthenics ed EditLingo e poi tutta la squadra marcia su Predappio!"}
+    ],
+    "world_clear_12": [
+      {"speaker": "manuel_damelia", "text": "SIAMO TUTTI E 12 RIUNITI!! Tutti tranne Sardina... e chissà dov'è finito Dario!"},
+      {"speaker": "ruggio", "text": "Non temere Manuel, da questo momento guido io l'assalto a Predappio. Sardina, stiamo arrivando!!"}
+    ],
+    "world_clear_13": [
+      {"speaker": "ruggio", "text": "Le mura di Predappio sono cadute! Resta solo la Sala del Trono nel Castello Segreto (Mondo 14). È ora di scoprire chi c'è dietro tutto questo!"}
+    ],
+    "dario_reveal_pre_boss": [
+      {"speaker": "ruggio", "title": "IL CASTELLO SEGRETO DI PREDAPPIO", "text": "Fermo lì, rapitore incappucciato! Tutta la squadra ti circonda! Libera Sardina ADESSO!"},
+      {"speaker": "dario", "title": "LA MASCHERA CADE!", "text": "Ahaha... non l'avevate capito?! SÌ, SONO IO: DARIO!!"},
+      {"speaker": "manuel_damelia", "title": "COSA?! DARIO?!", "text": "NOOO DARIO!! Ma eravamo tutti amici su Discord!! Perché hai rapito Sardina?!"},
+      {"speaker": "dario", "title": "LA CONFESSIONE DI DARIO", "text": "Ero segretamente innamorato di lei! Non sopportavo più tutte le vostre battute e scherzi con Ruggio... Così ho programmato questo castello a Predappio per tenerla tutta per me!"},
+      {"speaker": "ruggio", "title": "LO SCONTRO FINALE", "text": "Dario, le cose non si fanno così!! Preparati ad affrontare tutta la forza di EditLingo, Calisthenics e la squadra intera!"}
+    ],
+    "ending_rescue": [
+      {"speaker": "dario", "text": "Gah... avete debuggato la mia armatura Odyssey... Perdonatemi ragazzi, ero accecato dalla gelosia."},
+      {"speaker": "ruggio", "text": "È finita Dario! *Ruggio sfonda la gabbia con un muscle-up leggendario e libera Sardina!*"},
+      {"speaker": "sardina", "text": "RUGGIOOO!! Ce l'avete fatta!! Che stile pazzesco ragazzi, mettiamo su i FUCK YOUR CLIQUE e festeggiamo tutti insieme!"},
+      {"speaker": "manuel_damelia", "text": "EVVIVAAAA!! Niente più faide tra il mio Server e Bounty: tutti e 14 siamo di nuovo amici per sempre!!"}
+    ]
+  }
+}

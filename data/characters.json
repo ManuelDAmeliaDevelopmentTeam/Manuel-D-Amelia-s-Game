@@ -1,0 +1,368 @@
+{
+  "characters": [
+    {
+      "id": "manuel_damelia",
+      "name": "Manuel D'Amelia",
+      "title": "Il Cuore della Reaction",
+      "city": "Rieti",
+      "faction": "manuel_server",
+      "voice_pitch": 1.15,
+      "weapon_name": "Reaction Beam",
+      "bio": "Fondatore del Server Discord! Ha 20 anni ma vive con l'entusiasmo puro di un bambino di 10 anni grazie alla sua condizione. Di Rieti, fa video reaction su YouTube e riunisce tutta la squadra.",
+      "palette": {
+        "primary": [66, 165, 245],
+        "secondary": [255, 213, 79],
+        "accent": [255, 82, 82],
+        "skin": [248, 210, 180],
+        "hair": [74, 48, 32],
+        "shot": [66, 200, 255]
+      },
+      "visual_style": {
+        "avatar_mode": "human",
+        "body_type": "standard",
+        "hair_style": "messy_cute",
+        "headwear": "yt_headphones",
+        "prop": "play_button_mic",
+        "special_feature": "wonder_sparkles"
+      }
+    },
+    {
+      "id": "manueltrack",
+      "name": "Manueltrack",
+      "title": "Il Re della Soundboard",
+      "city": "Como",
+      "faction": "manuel_server",
+      "voice_pitch": 1.65,
+      "weapon_name": "Soundwave Beat",
+      "bio": "Migliore amico di Manuel D'Amelia da Como! Ha la baby voice, non si è mai fatto vedere in faccia e spamma soundboard ogni 3x2.",
+      "palette": {
+        "primary": [126, 87, 194],
+        "secondary": [0, 229, 255],
+        "accent": [255, 64, 129],
+        "skin": [40, 40, 55],
+        "hair": [30, 30, 45],
+        "shot": [179, 136, 255]
+      },
+      "visual_style": {
+        "avatar_mode": "masked_hoodie",
+        "body_type": "compact",
+        "hair_style": "hood_up",
+        "headwear": "led_question_mask",
+        "prop": "soundboard_pad",
+        "special_feature": "sound_waves"
+      }
+    },
+    {
+      "id": "sandy",
+      "name": "Sandy",
+      "title": "Il Garfield Toscano",
+      "city": "Toscana / Tel Aviv Rossa",
+      "faction": "bounty",
+      "voice_pitch": 0.95,
+      "weapon_name": "Lasagna Stellare",
+      "bio": "Ragazzo toscano, ebreo e gay con l'avatar di Garfield! Nella faida stava col Bounty, ma si unisce subito per salvare Sardina.",
+      "palette": {
+        "primary": [255, 145, 0],
+        "secondary": [255, 224, 130],
+        "accent": [233, 30, 99],
+        "skin": [255, 158, 44],
+        "hair": [230, 110, 0],
+        "shot": [255, 183, 77]
+      },
+      "visual_style": {
+        "avatar_mode": "garfield",
+        "body_type": "cat_chonk",
+        "hair_style": "cat_ears",
+        "headwear": "cool_shades",
+        "prop": "golden_lasagna",
+        "special_feature": "pride_star_scarf"
+      }
+    },
+    {
+      "id": "leo",
+      "name": "Leo",
+      "title": "Cavaliere della Principessa Pesce",
+      "city": "Roma",
+      "faction": "bounty",
+      "voice_pitch": 1.02,
+      "weapon_name": "Bolla Pesce",
+      "bio": "Ragazzo romano basico, molto simpatico, gioca a Fortnite e venera LA PRINCIPESSA PESCE che nuota sempre accanto a lui!",
+      "palette": {
+        "primary": [0, 188, 212],
+        "secondary": [255, 105, 180],
+        "accent": [255, 235, 59],
+        "skin": [244, 200, 168],
+        "hair": [60, 42, 30],
+        "shot": [255, 105, 180]
+      },
+      "visual_style": {
+        "avatar_mode": "human",
+        "body_type": "standard",
+        "hair_style": "short_roman",
+        "headwear": "none",
+        "prop": "fish_princess_pet",
+        "special_feature": "floating_fish_princess"
+      }
+    },
+    {
+      "id": "nadir",
+      "name": "Nadir",
+      "title": "Il Mosaico di Ravenna",
+      "city": "Ravenna",
+      "faction": "bounty",
+      "voice_pitch": 0.96,
+      "weapon_name": "Lama Timeline",
+      "bio": "Co-fondatore di Bounty da Ravenna! Marocchino e musulmano, è un editor di YouTube richiestissimo che taglia i frame alla velocità della luce.",
+      "palette": {
+        "primary": [0, 150, 136],
+        "secondary": [255, 215, 64],
+        "accent": [26, 35, 126],
+        "skin": [216, 166, 124],
+        "hair": [24, 20, 18],
+        "shot": [100, 255, 218]
+      },
+      "visual_style": {
+        "avatar_mode": "human",
+        "body_type": "standard",
+        "hair_style": "curly_fade",
+        "headwear": "editor_visor",
+        "prop": "timeline_blade",
+        "special_feature": "mint_tea_steam"
+      }
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "title": "I 400K dello Stretto",
+      "city": "Messina",
+      "faction": "manuel_server",
+      "voice_pitch": 1.04,
+      "weapon_name": "Accordo da 500€",
+      "bio": "YouTuber da 400K iscritti di Messina! Ha spedito 500€ di chitarra a una ragazza e combatte a suon di note dorate.",
+      "palette": {
+        "primary": [255, 112, 67],
+        "secondary": [255, 213, 79],
+        "accent": [25, 118, 210],
+        "skin": [238, 192, 158],
+        "hair": [35, 26, 22],
+        "shot": [255, 167, 38]
+      },
+      "visual_style": {
+        "avatar_mode": "human",
+        "body_type": "standard",
+        "hair_style": "stylish_side",
+        "headwear": "none",
+        "prop": "guitar_500",
+        "special_feature": "yt_400k_badge"
+      }
+    },
+    {
+      "id": "fabeeo",
+      "name": "Fabeeo",
+      "title": "Il Sovrano BIG YAHU",
+      "city": "Napoli",
+      "faction": "manuel_server",
+      "voice_pitch": 1.08,
+      "weapon_name": "Piccone BIG YAHU",
+      "bio": "Streamer napoletano di Minecraft e Fortnite, reso leggendario dal grido esplosivo BIG YAHU!",
+      "palette": {
+        "primary": [76, 175, 80],
+        "secondary": [255, 215, 0],
+        "accent": [2, 136, 209],
+        "skin": [242, 198, 165],
+        "hair": [40, 28, 22],
+        "shot": [255, 235, 59]
+      },
+      "visual_style": {
+        "avatar_mode": "human",
+        "body_type": "voxel_hoodie",
+        "hair_style": "messy_cute",
+        "headwear": "gold_crown",
+        "prop": "diamond_pickaxe",
+        "special_feature": "big_yahu_crown"
+      }
+    },
+    {
+      "id": "lolluz",
+      "name": "Lolluz",
+      "title": "La Stella Just Chatting",
+      "city": "Veneto",
+      "faction": "manuel_server",
+      "voice_pitch": 0.92,
+      "weapon_name": "Flash Carisma",
+      "bio": "Streamer veneto super bono! Conduce Reaction e Just Chatting con la crew irradiando stile da stella.",
+      "palette": {
+        "primary": [156, 39, 176],
+        "secondary": [255, 241, 118],
+        "accent": [0, 229, 255],
+        "skin": [246, 205, 175],
+        "hair": [92, 64, 38],
+        "shot": [225, 190, 231]
+      },
+      "visual_style": {
+        "avatar_mode": "human",
+        "body_type": "stylish_tall",
+        "hair_style": "model_wave",
+        "headwear": "none",
+        "prop": "studio_mic",
+        "special_feature": "glamour_sparkles"
+      }
+    },
+    {
+      "id": "shoy",
+      "name": "Shoy",
+      "title": "Il Ragazzo Tuff",
+      "city": "Metropoli Tuff",
+      "faction": "manuel_server",
+      "voice_pitch": 0.85,
+      "weapon_name": "Dardo Tuff",
+      "bio": "Estremamente tuff e stoico con gli occhiali neri, ma sempre simpatico e leale verso tutta la compagnia.",
+      "palette": {
+        "primary": [55, 71, 79],
+        "secondary": [207, 216, 220],
+        "accent": [255, 87, 34],
+        "skin": [242, 200, 170],
+        "hair": [28, 28, 34],
+        "shot": [255, 110, 64]
+      },
+      "visual_style": {
+        "avatar_mode": "human",
+        "body_type": "tuff_jacket",
+        "hair_style": "sharp_spiky",
+        "headwear": "tuff_sunglasses",
+        "prop": "none",
+        "special_feature": "cool_aura"
+      }
+    },
+    {
+      "id": "karl",
+      "name": "Karl",
+      "title": "L'Avenger LARP di Sicilia",
+      "city": "Sicilia",
+      "faction": "bounty",
+      "voice_pitch": 0.88,
+      "weapon_name": "Scudo Stellato",
+      "bio": "Larper siciliano di Marvel e giocatore di Fortnite! Nella faida era col Bounty ma combatte con onore da Avenger.",
+      "palette": {
+        "primary": [183, 28, 28],
+        "secondary": [25, 118, 210],
+        "accent": [255, 215, 64],
+        "skin": [235, 188, 152],
+        "hair": [32, 24, 20],
+        "shot": [255, 82, 82]
+      },
+      "visual_style": {
+        "avatar_mode": "human",
+        "body_type": "marvel_larp",
+        "hair_style": "hero_swept",
+        "headwear": "larp_helm",
+        "prop": "marvel_shield",
+        "special_feature": "hero_cape"
+      }
+    },
+    {
+      "id": "jacopo",
+      "name": "Jacopo",
+      "title": "Il Gamer Sardo",
+      "city": "Sardegna",
+      "faction": "manuel_server",
+      "voice_pitch": 1.00,
+      "weapon_name": "Pixel Blaster",
+      "bio": "Ragazzo sardo che fa video su YouTube in cui gioca ai videogiochi! Conosce a memoria ogni trucco dei platform.",
+      "palette": {
+        "primary": [0, 131, 143],
+        "secondary": [255, 255, 255],
+        "accent": [255, 61, 0],
+        "skin": [242, 198, 166],
+        "hair": [36, 26, 20],
+        "shot": [0, 229, 255]
+      },
+      "visual_style": {
+        "avatar_mode": "human",
+        "body_type": "gamer_jersey",
+        "hair_style": "headset_hair",
+        "headwear": "rgb_headset",
+        "prop": "arcade_controller",
+        "special_feature": "rgb_glow"
+      }
+    },
+    {
+      "id": "ruggio",
+      "name": "Ruggio",
+      "title": "Il Titano DMAX dell'ITIS",
+      "city": "Roma",
+      "faction": "bounty",
+      "voice_pitch": 0.62,
+      "weapon_name": "Onda DMAX & EditLingo",
+      "bio": "Ragazzo molto carino e super muscoloso di Roma! Fa l'ITIS, pratica Calisthenics, è editor per YouTuber, ha creato EditLingo (stile Duolingo per editare) e doppia alla DMAX. Molto legato a Sardina dalle loro battute scherzose, guiderà l'assalto finale a Predappio per salvarla!",
+      "palette": {
+        "primary": [211, 47, 47],
+        "secondary": [255, 193, 7],
+        "accent": [38, 50, 56],
+        "skin": [236, 186, 148],
+        "hair": [45, 30, 22],
+        "shot": [255, 167, 38]
+      },
+      "visual_style": {
+        "avatar_mode": "human",
+        "body_type": "super_muscular",
+        "hair_style": "chiseled_fade",
+        "headwear": "none",
+        "prop": "editlingo_phone",
+        "special_feature": "calisthenics_aura"
+      }
+    },
+    {
+      "id": "sardina",
+      "name": "Sardina",
+      "title": "La Principessa di Livorno",
+      "city": "Livorno",
+      "faction": "bounty",
+      "voice_pitch": 1.38,
+      "weapon_name": "Kunai FYC",
+      "bio": "L'unica ragazza del gruppo! Molto carina e simpatica, toscana di Livorno, gioca a Valorant, Fortnite e giochi anime scolastici. Ama i FUCK YOUR CLIQUE. Rapita nel Castello di Predappio, aspetta di essere salvata dalla squadra e da Ruggio!",
+      "palette": {
+        "primary": [240, 98, 146],
+        "secondary": [255, 255, 255],
+        "accent": [103, 58, 183],
+        "skin": [252, 218, 198],
+        "hair": [65, 32, 58],
+        "shot": [240, 98, 146]
+      },
+      "visual_style": {
+        "avatar_mode": "human",
+        "body_type": "anime_school",
+        "hair_style": "long_anime_twin",
+        "headwear": "anime_ribbon",
+        "prop": "valorant_kunai",
+        "special_feature": "sakura_petals"
+      }
+    },
+    {
+      "id": "dario",
+      "name": "Dario",
+      "title": "Il Programmatore Mascherato",
+      "city": "Predappio (Segreto)",
+      "faction": "bounty",
+      "voice_pitch": 0.90,
+      "weapon_name": "Lancia Odyssey & Code",
+      "bio": "Programmatore geniale amante di Valorant, Fortnite e Assassin's Creed Odyssey.",
+      "palette": {
+        "primary": [46, 125, 50],
+        "secondary": [255, 179, 0],
+        "accent": [0, 230, 118],
+        "skin": [240, 198, 168],
+        "hair": [52, 36, 26],
+        "shot": [0, 230, 118]
+      },
+      "visual_style": {
+        "avatar_mode": "human",
+        "body_type": "odyssey_armor",
+        "hair_style": "neat_dev",
+        "headwear": "tech_glasses",
+        "prop": "leonidas_laptop",
+        "special_feature": "code_matrix"
+      }
+    }
+  ]
+}

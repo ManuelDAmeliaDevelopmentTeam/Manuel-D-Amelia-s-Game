@@ -1,0 +1,3 @@
+Inserisci qui i tuoi file musicali personalizzati (.ogg, .mp3 o .wav):
+- explore.ogg (o .mp3 / .wav) -> suonata nei menu, sulla mappa e nei livelli 1 e 2
+- action.ogg  (o .mp3 / .wav) -> suonata nei livelli Boss (livello 3 di ogni mondo)
