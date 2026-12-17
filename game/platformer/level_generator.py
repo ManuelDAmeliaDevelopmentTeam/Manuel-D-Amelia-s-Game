@@ -187,11 +187,9 @@ def build_level(world_id: int, level_num: int) -> LevelData:
             if abs(p_floor - cur_g) > 1:
                 _fill_ground(grid, c - 1, c + 1, min(cur_g, p_floor) + 1)
             cur_g = p_floor
-            _add_pillar(grid, c + 1, max(4, p_floor - 5), p_floor)
-            _add_pillar(grid, c + 8, max(4, p_floor - 5), p_floor)
-            _add_bridge(grid, c + 1, c + 9, max(4, p_floor - 5))
-            grid[max(4, p_floor - 5)][c + 4] = "Q"
-            _spawn_fruit_arc(coins, c + 3, 3, max(3, p_floor - 6))
+            _add_pillar(grid, c + 1, max(4, p_floor - 4), p_floor)
+            _add_pillar(grid, c + 8, max(4, p_floor - 4), p_floor)
+            _spawn_fruit_arc(coins, c + 3, 3, max(3, p_floor - 4))
 
             pc = c + 4
             wp = WarpPortal(
@@ -226,11 +224,12 @@ def build_level(world_id: int, level_num: int) -> LevelData:
             w_span = rng.randint(9, 13)
             _fill_ground(grid, c, c + w_span + 2, cur_g)
             _fill_ground(grid, c + 2, c + w_span, elev)
-            b_row = max(4, elev - rng.randint(3, 4))
-            _add_bridge(grid, c + 3, c + w_span - 2, b_row)
-            grid[b_row][c + w_span // 2] = "Q"
+            b_row = max(4, elev - 3)
+            if rng.random() < 0.25:
+                _add_bridge(grid, c + 4, c + 7, b_row)
+                grid[b_row][c + 5] = "Q"
             if 0 not in star_placed and rng.random() < 0.7:
-                coins.append(CoinObject((c + w_span // 2) * TILE_SIZE + 24, (b_row - 2) * TILE_SIZE, star_index=0))
+                coins.append(CoinObject((c + w_span // 2) * TILE_SIZE + 24, (b_row - 1) * TILE_SIZE, star_index=0))
                 star_placed.add(0)
             _spawn_fruit_arc(coins, c + 3, rng.randint(4, 6), elev - 1)
             enemies.append(EnemySpawn(ek1, (c + 5) * TILE_SIZE + 24, elev * TILE_SIZE))
@@ -267,13 +266,16 @@ def build_level(world_id: int, level_num: int) -> LevelData:
             _fill_ground(grid, c + 6, c + 13, ledge_g)
             grid[cur_g - 1][t_col] = "J"
             sky_r = rng.choice([5, 6])
-            _add_bridge(grid, c + 4, c + 11, sky_r)
-            if rng.random() < 0.6:
+            has_sky = rng.random() < 0.35
+            if has_sky:
+                _add_bridge(grid, c + 5, c + 9, sky_r)
+            if rng.random() < 0.45:
                 grid[ledge_g - 1][c + 9] = "J"
             if 0 not in star_placed:
-                coins.append(CoinObject((c + 7) * TILE_SIZE + 24, (sky_r - 2) * TILE_SIZE, star_index=0))
+                star_r = (sky_r - 2) if has_sky else (ledge_g - 3)
+                coins.append(CoinObject((c + 7) * TILE_SIZE + 24, star_r * TILE_SIZE, star_index=0))
                 star_placed.add(0)
-            _spawn_fruit_arc(coins, c + 4, rng.randint(4, 6), sky_r - 1)
+            _spawn_fruit_arc(coins, c + 4, rng.randint(4, 6), ledge_g - 2)
             enemies.append(EnemySpawn(ek2, (c + 8) * TILE_SIZE + 24, ledge_g * TILE_SIZE))
             cur_g = ledge_g
             c += 13
@@ -306,7 +308,6 @@ def build_level(world_id: int, level_num: int) -> LevelData:
                 if rng.random() < 0.7:
                     enemies.append(EnemySpawn("troll_turret", (pc + 1) * TILE_SIZE, top_r * TILE_SIZE))
                 coins.append(CoinObject((pc + 1) * TILE_SIZE, (top_r - 2) * TILE_SIZE))
-            _add_bridge(grid, c + 3, c + 8, max(4, g_here - 5))
             cur_g = g_here
             c += 13
 
@@ -337,15 +338,16 @@ def build_level(world_id: int, level_num: int) -> LevelData:
                     grid[2][cc] = "B"
             floor_c = rng.choice([12, 13])
             _fill_ground(grid, c + 2, c + 13, floor_c)
-            _add_bridge(grid, c + 4, c + 11, floor_c - 4)
             _add_pillar(grid, c + 2, 2, floor_c)
             _add_pillar(grid, c + 12, 2, floor_c)
-            grid[floor_c - 4][c + 6] = "Q"
+            if rng.random() < 0.35:
+                _add_bridge(grid, c + 5, c + 9, floor_c - 4)
+                grid[floor_c - 4][c + 6] = "Q"
             grid[floor_c - 1][c + rng.randint(7, 9)] = "S"
             enemies.append(EnemySpawn(ek1, (c + 5) * TILE_SIZE, floor_c * TILE_SIZE))
-            _spawn_fruit_arc(coins, c + 5, 4, floor_c - 5)
+            _spawn_fruit_arc(coins, c + 5, 4, floor_c - 3)
             if 0 not in star_placed:
-                coins.append(CoinObject((c + 9) * TILE_SIZE, (floor_c - 6) * TILE_SIZE, star_index=0))
+                coins.append(CoinObject((c + 9) * TILE_SIZE, (floor_c - 4) * TILE_SIZE, star_index=0))
                 star_placed.add(0)
             cur_g = floor_c
             c += 15
@@ -399,19 +401,21 @@ def build_level(world_id: int, level_num: int) -> LevelData:
 
         elif cand == "double_deck" and c + 15 < gauntlet_end:
             low_r = rng.choice([12, 13])
-            hi_r = rng.choice([5, 6, 7])
+            hi_r = rng.choice([6, 7])
             _fill_ground(grid, c + 1, c + 14, low_r)
             grid[low_r - 1][c + 2] = "J"
-            _add_bridge(grid, c + 4, c + 13, hi_r)
-            _add_pillar(grid, c + 4, hi_r, low_r)
-            _add_pillar(grid, c + 12, hi_r, low_r)
-            grid[hi_r][c + rng.randint(7, 9)] = "Q"
-            _spawn_fruit_arc(coins, c + 5, 5, hi_r - 1)
+            has_deck = rng.random() < 0.45
+            if has_deck:
+                _add_bridge(grid, c + 6, c + 10, hi_r)
+                _add_pillar(grid, c + 6, hi_r, low_r)
+                _add_pillar(grid, c + 10, hi_r, low_r)
+                grid[hi_r][c + 8] = "Q"
+                enemies.append(EnemySpawn(ek2, (c + 8) * TILE_SIZE, hi_r * TILE_SIZE))
+            _spawn_fruit_arc(coins, c + 5, 5, (hi_r - 1) if has_deck else (low_r - 2))
             coins.append(CoinObject((c + 8) * TILE_SIZE + 24, (low_r - 2) * TILE_SIZE))
             enemies.append(EnemySpawn(ek1, (c + 7) * TILE_SIZE, low_r * TILE_SIZE))
-            enemies.append(EnemySpawn(ek2, (c + 10) * TILE_SIZE, hi_r * TILE_SIZE))
             if 1 not in star_placed:
-                coins.append(CoinObject((c + 9) * TILE_SIZE, (hi_r - 2) * TILE_SIZE, star_index=1))
+                coins.append(CoinObject((c + 9) * TILE_SIZE, (hi_r - 2) * TILE_SIZE if has_deck else (low_r - 3) * TILE_SIZE, star_index=1))
                 star_placed.add(1)
             cur_g = low_r
             c += 15
@@ -465,11 +469,12 @@ def build_level(world_id: int, level_num: int) -> LevelData:
             _fill_ground(grid, c + 2, c + 12, fl_r)
             for pc in (c + 3, c + 7, c + 11):
                 _add_pillar(grid, pc, 4, fl_r)
-                _add_bridge(grid, pc - 1, pc + 2, rng.choice([6, 7]))
+            if rng.random() < 0.30:
+                _add_bridge(grid, c + 6, c + 9, rng.choice([7, 8]))
             decorations.append(("fire", (c + 5) * TILE_SIZE + 16, fl_r * TILE_SIZE))
             decorations.append(("fire", (c + 9) * TILE_SIZE + 16, fl_r * TILE_SIZE))
             enemies.append(EnemySpawn("ping_slime", (c + 6) * TILE_SIZE, fl_r * TILE_SIZE))
-            coins.append(CoinObject((c + 7) * TILE_SIZE + 24, 5 * TILE_SIZE))
+            coins.append(CoinObject((c + 7) * TILE_SIZE + 24, (fl_r - 2) * TILE_SIZE))
             cur_g = fl_r
             c += 14
 
@@ -489,15 +494,15 @@ def build_level(world_id: int, level_num: int) -> LevelData:
             cur_g = base_step
             c += 15
 
-        else:  # zig_zag_bridges / sunken_basin / floating_steps / sky_staircase / turret_bunker
+        else:  # pianura con poche piattaforme aeree e combattimento a terra
             span = min(13, gauntlet_end - c - 1)
-            r1 = rng.choice([9, 10])
-            r2 = rng.choice([6, 7])
-            _add_bridge(grid, c + 1, c + 5, r1)
-            _add_bridge(grid, c + 6, c + span - 1, r2)
-            grid[r2][c + span // 2 + 1] = "Q"
+            if rng.random() < 0.28:
+                r1 = rng.choice([8, 9])
+                for bc in range(c + 4, min(c + 7, gauntlet_end - 1)):
+                    grid[r1][bc] = "B"
+                grid[r1][c + 5] = "Q"
             decorations.append(("crate", (c + 2) * TILE_SIZE + 24, cur_g * TILE_SIZE))
-            _spawn_fruit_arc(coins, c + 2, max(3, span - 5), r1 - 1)
+            _spawn_fruit_arc(coins, c + 2, max(3, span - 5), cur_g - 2)
             enemies.append(EnemySpawn(ek1, (c + span // 2) * TILE_SIZE, cur_g * TILE_SIZE))
             c += span + 1
 
