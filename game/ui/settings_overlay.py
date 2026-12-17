@@ -54,10 +54,10 @@ class SettingsOverlay:
         if not self.active:
             return
         if snap.nav_up:
-            self.selected = (self.selected - 1) % 7
+            self.selected = (self.selected - 1) % 8
             self.engine.audio.play_voice_bleep(1.1)
         elif snap.nav_down:
-            self.selected = (self.selected + 1) % 7
+            self.selected = (self.selected + 1) % 8
             self.engine.audio.play_voice_bleep(0.95)
         elif snap.nav_left:
             self._adjust(-1)
@@ -90,14 +90,18 @@ class SettingsOverlay:
             s.show_fps = not s.show_fps
             self.engine.apply_settings()
             self.engine.audio.play_sfx("coin")
+        elif self.selected == 5:
+            s.speedrun = not s.speedrun
+            self.engine.apply_settings()
+            self.engine.audio.play_sfx("coin")
 
     def _confirm(self) -> None:
-        if self.selected in (2, 3, 4):
+        if self.selected in (2, 3, 4, 5):
             self._adjust(1)
-        elif self.selected == 5:
+        elif self.selected == 6:
             self.engine.audio.play_sfx("clear")
             self.close()
-        elif self.selected == 6:
+        elif self.selected == 7:
             self.close()
             self.engine.save_now()
             self.engine.running = False
@@ -109,12 +113,12 @@ class SettingsOverlay:
         ov.fill((8, 10, 22, 232))
         surface.blit(ov, (0, 0))
 
-        card = pygame.Rect(250, 68, 780, 584)
+        card = pygame.Rect(250, 44, 780, 632)
         pygame.draw.rect(surface, (20, 24, 46), card, border_radius=18)
         pygame.draw.rect(surface, (255, 215, 0), card, 3, border_radius=18)
 
         t = self.font_title.render("IMPOSTAZIONI", True, (255, 215, 0))
-        surface.blit(t, t.get_rect(center=(640, 112)))
+        surface.blit(t, t.get_rect(center=(640, 86)))
 
         s = self.engine.settings
         rows = [
@@ -123,22 +127,23 @@ class SettingsOverlay:
             ("Modalita Schermo", "SCHERMO INTERO" if s.fullscreen else "FINESTRA", None),
             ("Vibrazione Schermo", "ON" if s.screen_shake else "OFF", None),
             ("Mostra FPS / Debug", "ON" if s.show_fps else "OFF", None),
+            ("Speedrun (Cronometro)", "ON" if s.speedrun else "OFF", None),
             ("SALVA E TORNA INDIETRO", "", None),
             ("ESCI AL DESKTOP", "", None),
         ]
 
         self.row_rects.clear()
         for idx, (label, val, slider) in enumerate(rows):
-            r = pygame.Rect(298, 152 + idx * 58, 684, 48)
+            r = pygame.Rect(298, 122 + idx * 56, 684, 46)
             self.row_rects.append(r)
             sel = idx == self.selected
-            bg = (146, 36, 48) if (sel and idx == 6) else ((44, 64, 122) if sel else ((64, 24, 34) if idx == 6 else (28, 32, 56)))
+            bg = (146, 36, 48) if (sel and idx == 7) else ((44, 64, 122) if sel else ((64, 24, 34) if idx == 7 else (28, 32, 56)))
             bd = (255, 215, 0) if sel else (84, 96, 140)
             pygame.draw.rect(surface, bg, r, border_radius=12)
             pygame.draw.rect(surface, bd, r, 3 if sel else 1, border_radius=12)
 
-            if idx in (5, 6):
-                col_t = (105, 240, 174) if idx == 5 else (255, 210, 215)
+            if idx in (6, 7):
+                col_t = (105, 240, 174) if idx == 6 else (255, 210, 215)
                 lbl_s = self.font_row.render(label, True, col_t)
                 surface.blit(lbl_s, lbl_s.get_rect(center=r.center))
                 continue

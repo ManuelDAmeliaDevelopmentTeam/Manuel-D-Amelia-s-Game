@@ -18,6 +18,7 @@ class GameSettings:
     fullscreen: bool = False
     screen_shake: bool = True
     show_fps: bool = False
+    speedrun: bool = False
 
     def clamp(self) -> None:
         self.music_volume = round(max(0.0, min(1.0, float(self.music_volume))), 2)
@@ -41,6 +42,7 @@ def load_settings() -> GameSettings:
             fullscreen=bool(raw.get("fullscreen", False)),
             screen_shake=bool(raw.get("screen_shake", True)),
             show_fps=bool(raw.get("show_fps", False)),
+            speedrun=bool(raw.get("speedrun", False)),
         )
         s.clamp()
         return s

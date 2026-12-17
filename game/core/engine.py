@@ -194,8 +194,31 @@ class GameEngine:
             fade.set_alpha(int(self._fade_alpha))
             self.screen.blit(fade, (0, 0))
 
+        if self.settings.speedrun and self.current_scene_name in ("level", "bonus_room", "world_map"):
+            self._render_speedrun_timer()
+
         if self.debug_mode:
             self._render_debug_overlay()
+
+    def _render_speedrun_timer(self) -> None:
+        total = max(0.0, float(self.state.play_time_sec))
+        hrs = int(total // 3600)
+        mins = int((total % 3600) // 60)
+        secs = int(total % 60)
+        cs = int((total * 100) % 100)
+        time_str = f"{hrs}:{mins:02d}:{secs:02d}.{cs:02d}" if hrs > 0 else f"{mins:02d}:{secs:02d}.{cs:02d}"
+
+        box = pygame.Surface((196, 46), pygame.SRCALPHA)
+        pygame.draw.rect(box, (14, 16, 32, 220), box.get_rect(), border_radius=10)
+        pygame.draw.rect(box, (0, 229, 255, 230), box.get_rect(), 2, border_radius=10)
+        self.screen.blit(box, (SCREEN_WIDTH - 212, 64))
+
+        from game.core.fonts import get_font
+
+        lbl = get_font(12).render("SPEEDRUN", True, (0, 229, 255))
+        tm = get_font(22).render(time_str, True, (255, 235, 110))
+        self.screen.blit(lbl, (SCREEN_WIDTH - 200, 68))
+        self.screen.blit(tm, (SCREEN_WIDTH - 200, 82))
 
     def _render_debug_overlay(self) -> None:
         lines = [

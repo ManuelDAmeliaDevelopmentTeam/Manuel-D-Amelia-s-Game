@@ -240,13 +240,20 @@ class TestGame2DIntegrity(unittest.TestCase):
         import pygame
 
         # Verifica impostazioni audio/video persistenti
-        s = GameSettings(music_volume=0.3, sfx_volume=0.8, fullscreen=False, screen_shake=False, show_fps=True)
+        s = GameSettings(music_volume=0.3, sfx_volume=0.8, fullscreen=False, screen_shake=False, show_fps=True, speedrun=True)
         save_settings(s)
         loaded = load_settings()
         self.assertEqual(loaded.music_volume, 0.3)
         self.assertEqual(loaded.sfx_volume, 0.8)
         self.assertFalse(loaded.screen_shake)
         self.assertTrue(loaded.show_fps)
+        self.assertTrue(loaded.speedrun)
+
+        self.engine.settings.speedrun = True
+        self.engine.switch_scene("level", {"world_id": 1, "level_num": 1}, instant=True)
+        self.engine.state.play_time_sec = 75.42
+        self.engine.render_frame()
+        self.engine.settings.speedrun = False
 
         # Ripristina default puliti
         save_settings(GameSettings())
