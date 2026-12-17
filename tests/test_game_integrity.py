@@ -473,20 +473,47 @@ class TestGame2DIntegrity(unittest.TestCase):
             self.assertEqual(self.engine._pending_switch[0], expected_next)
 
     def test_world_clear_recruitment_mini_cutscene(self) -> None:
-        for wid in (1, 5, 11):
+        from game.scenes import room_art
+        from game.scenes.world_clear_scene import load_unlock_scenes
+
+        data = load_unlock_scenes()
+        self.assertEqual(set(data.keys()), {str(i) for i in range(1, 14)})
+        rooms_seen = set()
+        for wid_s, sd in data.items():
+            wid = int(wid_s)
+            self.assertIn(sd["room"], room_art.ROOMS)
+            rooms_seen.add(sd["room"])
+            self.assertIn(sd["hero"], self.db.characters)
+            self.assertIn(sd["ally"], self.db.characters)
+            self.assertGreaterEqual(len(sd["lines"]), 7)
+            for ln in sd["lines"]:
+                self.assertIn(ln["speaker"], self.db.characters)
+                low = ln["text"].lower()
+                self.assertNotIn("dario", low)
+                self.assertNotIn("sovrappeso", low)
+        self.assertEqual(len(rooms_seen), 13)
+        # ogni camera unica = personaggio da sbloccare (mondi 1..11) con le sue stanze caratteristiche
+        for wid in range(1, 12):
+            self.assertEqual(data[str(wid)]["room"], self.db.worlds[wid].unlock_char)
+            self.assertEqual(data[str(wid)]["ally"], self.db.worlds[wid].unlock_char)
+
+        for wid in range(1, 14):
             self.engine._pending_switch = None
             self.engine.switch_scene("world_clear", {"world_id": wid, "next_world": wid + 1}, instant=True)
             sc = self.engine.current_scene
-            stages_seen = set()
+            stages_seen = []
             guard = 0
-            while self.engine._pending_switch is None and guard < 600:
-                stages_seen.add(sc.stage)
+            while self.engine._pending_switch is None and guard < 3000:
+                if not stages_seen or stages_seen[-1] != sc.stage:
+                    stages_seen.append(sc.stage)
                 sc.update(0.1)
                 sc.render(self.engine.screen)
                 guard += 1
-            self.assertEqual(stages_seen, {"approach", "talk", "depart"})
+            expected = ["title", "knock", "enter", "talk", "depart"] if sc.has_door else ["title", "enter", "talk", "depart"]
+            self.assertEqual(stages_seen, expected, f"world {wid}")
             self.assertEqual(self.engine._pending_switch[0], "world_map")
             self.assertEqual(self.engine._pending_switch[1]["world_id"], wid + 1)
+            self.assertEqual(self.engine.current_scene.line_idx, len(sc.lines))
 
 
 if __name__ == "__main__":

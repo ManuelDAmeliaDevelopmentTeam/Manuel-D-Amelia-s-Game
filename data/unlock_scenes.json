@@ -1,0 +1,211 @@
+{
+  "_doc": "Filmati di fine mondo: l'eroe del mondo appena completato visita la CAMERA dell'amico da sbloccare. Chiave = world_id. room = chiave in game/scenes/room_art.py. emote: ! ? heart star sweat dots note angry. squad = personaggi sullo sfondo.",
+  "1": {
+    "room": "manueltrack", "hero": "manuel_damelia", "ally": "manueltrack",
+    "title": "CAMERA DI MANUELTRACK", "subtitle": "Como - Lago di Como, ore 22:41",
+    "banner": "MANUELTRACK SI UNISCE ALLA SQUADRA!",
+    "lines": [
+      {"speaker": "manuel_damelia", "emote": "!", "text": "TOC TOC TOC! Manueltrack, sono io, Manuel D'Amelia! Apri la porta, è successa una cosa grave!"},
+      {"speaker": "manueltrack", "emote": "note", "text": "*BABY VOICE* Manuuuel?! Aspetta, metto in pausa la soundboard... ok, entra pure!"},
+      {"speaker": "manuel_damelia", "emote": "star", "text": "Che bella cameretta! Tende nere sempre chiuse, la soundboard gigante, e il lago di Como lì fuori!"},
+      {"speaker": "manueltrack", "emote": "dots", "text": "Eh sì, qui dentro nessuno mi ha mai visto in faccia e nessuno mi vedrà! Ma perché hai quella faccia preoccupata?"},
+      {"speaker": "manuel_damelia", "emote": "!", "text": "Dopo la lite tra il mio server e il Bounty, Sardina è sparita! Un rapitore incappucciato l'ha portata via!"},
+      {"speaker": "manueltrack", "emote": "sweat", "text": "COSAAA?! Sardina?! *AIRHORN AIRHORN AIRHORN* ...scusa, mi è partita la soundboard per lo spavento!"},
+      {"speaker": "manuel_damelia", "emote": "?", "text": "Devo riunire tutti gli amici del server e ritrovarla. Vieni con me in questa avventura?"},
+      {"speaker": "manueltrack", "emote": "heart", "text": "Per un'amica questo e altro! Prendo microfono e cuffie e arrivo, ma la faccia resta segreta!"},
+      {"speaker": "manuel_damelia", "emote": "star", "text": "EVVIVA! La squadra ha il suo primo compagno! Si parte!"}
+    ]
+  },
+  "2": {
+    "room": "sandy", "hero": "manueltrack", "ally": "sandy",
+    "title": "CAMERA DI SANDY", "subtitle": "Toscana - Colline di cipressi",
+    "banner": "SANDY SI UNISCE ALLA SQUADRA!",
+    "lines": [
+      {"speaker": "manueltrack", "emote": "!", "text": "*BABY VOICE* Permesso?! Sandy, siamo io e Manuel in missione! Posso entrare?"},
+      {"speaker": "sandy", "emote": "heart", "text": "Eccomi tesoro! Entra pure, ma non calpestare Garfield, sta facendo il pisolino sulla poltrona!"},
+      {"speaker": "manueltrack", "emote": "star", "text": "Wow, quanta roba! La bandiera arcobaleno, la menorah sulla mensola e le lasagne sulla scrivania!"},
+      {"speaker": "sandy", "emote": "note", "text": "Sono toscano, ebreo, gay e innamorato di Garfield: qui dentro c'è tutta la mia vita. Lasagna?"},
+      {"speaker": "manueltrack", "emote": "!", "text": "Dopo la faida con il Bounty, Sardina è stata rapita da un tizio col cappuccio! Dobbiamo radunare la squadra!"},
+      {"speaker": "sandy", "emote": "angry", "text": "Sardina rapita?! E io che ero dalla parte del Bounty! Lasciamo da parte la faida, ora conta solo salvarla!"},
+      {"speaker": "manueltrack", "emote": "?", "text": "Quindi vieni con noi? Ti servirà un po' di coraggio..."},
+      {"speaker": "sandy", "emote": "star", "text": "Il coraggio non mi manca! Garfield, tu resti di guardia alle lasagne. Io parto!"},
+      {"speaker": "manueltrack", "emote": "heart", "text": "BENVENUTO NELLA SQUADRA, SANDY!"}
+    ]
+  },
+  "3": {
+    "room": "leo", "hero": "sandy", "ally": "leo",
+    "title": "CAMERA DI LEO", "subtitle": "Roma - Quartiere della Principessa Pesce",
+    "banner": "LEO SI UNISCE ALLA SQUADRA!",
+    "lines": [
+      {"speaker": "sandy", "emote": "!", "text": "Leo! Sono Sandy! Apri, abbiamo una missione di salvataggio!"},
+      {"speaker": "leo", "emote": "?", "text": "Aò fra, un attimo! Sto finendo una partita a Fortnite... VITTORIA MAGISTRALE! Ok, entra!"},
+      {"speaker": "sandy", "emote": "star", "text": "Che acquario enorme! E quella è la famosa Principessa Pesce con la coroncina?"},
+      {"speaker": "leo", "emote": "heart", "text": "ESATTO! Sua Maestà la Principessa Pesce! La nutro prima di me stesso. Poi c'è la pizza, ovviamente."},
+      {"speaker": "sandy", "emote": "!", "text": "Sardina è stata rapita! Un incappucciato l'ha portata chissà dove. Stiamo radunando tutti."},
+      {"speaker": "leo", "emote": "sweat", "text": "Sardina?! Quella forte a Valorant? Ma chi si permette?! E la Principessa Pesce chi la guarda se vado via?"},
+      {"speaker": "sandy", "emote": "dots", "text": "Garfield dice che puoi portarla in una borsa con l'acqua. Garfield sa sempre cosa dire."},
+      {"speaker": "leo", "emote": "star", "text": "Va bene, vengo! Io e la Principessa Pesce siamo pronti. Con calma, che non si agiti l'acqua!"},
+      {"speaker": "sandy", "emote": "heart", "text": "Un altro amico nella squadra! Andiamo, Roma ci aspetta!"}
+    ]
+  },
+  "4": {
+    "room": "nadir", "hero": "leo", "ally": "nadir",
+    "title": "CAMERA DI NADIR", "subtitle": "Ravenna - Tra mosaici e timeline",
+    "banner": "NADIR SI UNISCE ALLA SQUADRA!",
+    "lines": [
+      {"speaker": "leo", "emote": "!", "text": "Nadir! Sono Leo! Apri, ho una notizia gravissima!"},
+      {"speaker": "nadir", "emote": "dots", "text": "Salam alaikum! Un secondo, sto salvando il progetto sulla timeline... fatto. Entra pure, ti preparo il tè alla menta!"},
+      {"speaker": "leo", "emote": "star", "text": "Aò, che camera! Due monitor pieni di tracce video, la lanterna marocchina e un mosaico d'oro alla parete!"},
+      {"speaker": "nadir", "emote": "note", "text": "Il mosaico è un omaggio a Ravenna: la mia città. Qui montiamo video per mezza Italia, ma il tè non manca mai."},
+      {"speaker": "leo", "emote": "!", "text": "Sardina è stata rapita da un incappucciato! Stiamo riunendo tutti per ritrovarla."},
+      {"speaker": "nadir", "emote": "sweat", "text": "Sardina rapita?! Sul serio?! E io avevo preso le parti del Bounty... Chi può aver fatto una cosa così?"},
+      {"speaker": "leo", "emote": "?", "text": "Non lo sappiamo ancora. Ci serve un editor geniale come te: vieni con noi?"},
+      {"speaker": "nadir", "emote": "star", "text": "Inshallah, con tutto il cuore! Salvo il progetto, prendo la teiera e arrivo."},
+      {"speaker": "sardina", "emote": "heart", "text": "[Messaggio di Sardina via FCY Radio] Ragazzi non mollate! Il mio rapitore sa troppe cose su Valorant e Fortnite... presto vi raggiungo!"},
+      {"speaker": "leo", "emote": "star", "text": "Sardina è ancora in gamba! Nadir, andiamo a prendere Nova!"}
+    ]
+  },
+  "5": {
+    "room": "nova", "hero": "nadir", "ally": "nova",
+    "title": "CAMERA DI NOVA", "subtitle": "Messina - Sullo Stretto, 400K iscritti",
+    "banner": "NOVA SI UNISCE ALLA SQUADRA!",
+    "lines": [
+      {"speaker": "nadir", "emote": "!", "text": "Nova! Sono Nadir! Ho con me una notizia che non puoi ignorare!"},
+      {"speaker": "nova", "emote": "star", "text": "Nadir! Il mio editor preferito! Entra, ma attento ai cavi: stavo registrando una cover."},
+      {"speaker": "nadir", "emote": "note", "text": "Sempre piena di chitarre la tua stanza! E il Bottone d'Argento dei 400K, finalmente incorniciato!"},
+      {"speaker": "nova", "emote": "heart", "text": "400.000 iscritti, grazie ragazzi! E quello vuoto sul muro? Era il posto di una chitarra da 500 euro..."},
+      {"speaker": "nadir", "emote": "?", "text": "Quella che hai spedito a una ragazza? Non hai ancora rimpianto niente?"},
+      {"speaker": "nova", "emote": "sweat", "text": "Nemmeno un po'... forse un pochino. Ma la musica è per condividerla! Tu come stai?"},
+      {"speaker": "nadir", "emote": "!", "text": "Sardina è stata rapita da un rapitore incappucciato. Stiamo riunendo la squadra per ritrovarla!"},
+      {"speaker": "nova", "emote": "angry", "text": "Rapita?! Sardina?! Ma chi osa farlo?! Conta su di me: la mia chitarra suonerà per salvarla!"},
+      {"speaker": "nadir", "emote": "star", "text": "Con la tua musica sarà tutto più epico. Andiamo!"}
+    ]
+  },
+  "6": {
+    "room": "fabeeo", "hero": "nova", "ally": "fabeeo",
+    "title": "CAMERA DI FABEEO", "subtitle": "Napoli - Con il Vesuvio alla finestra",
+    "banner": "FABEEO SI UNISCE ALLA SQUADRA!",
+    "lines": [
+      {"speaker": "nova", "emote": "!", "text": "Fabeeo! Sono Nova! Apri che ti devo parlare di una cosa seria!"},
+      {"speaker": "fabeeo", "emote": "star", "text": "BIIIIG YAHUUUUU! Nova, che bella sorpresa! Entra, entra, mangia una fetta di pizza!"},
+      {"speaker": "nova", "emote": "note", "text": "Che camera pazzesca! L'insegna BIG YAHU al neon, il piccone di diamante e un creeper sul muro!"},
+      {"speaker": "fabeeo", "emote": "heart", "text": "Il creeper è il mio miglior amico! Ogni sera stream di Minecraft e Fortnite: il Vesuvio fuori dalla finestra fa il tifo."},
+      {"speaker": "nova", "emote": "!", "text": "Sardina è stata rapita da un incappucciato! Stiamo riunendo la squadra per ritrovarla."},
+      {"speaker": "fabeeo", "emote": "angry", "text": "COSA?! Nessuno tocca Sardina! Uno che fa una cosa del genere merita un BIG YAHU!"},
+      {"speaker": "nova", "emote": "?", "text": "Quindi vieni con noi?"},
+      {"speaker": "fabeeo", "emote": "star", "text": "CERTO, GUAGLIÙ! Prendo il piccone, il cornicello portafortuna e partiamo!"},
+      {"speaker": "nova", "emote": "heart", "text": "Squadra più forte che mai!"}
+    ]
+  },
+  "7": {
+    "room": "lolluz", "hero": "fabeeo", "ally": "lolluz",
+    "title": "CAMERA DI LOLLUZ", "subtitle": "Veneto - Studio Just Chatting",
+    "banner": "LOLLUZ SI UNISCE ALLA SQUADRA!",
+    "lines": [
+      {"speaker": "fabeeo", "emote": "star", "text": "BIG YAHU! Lolluz, sono Fabeeo! Apri, siamo in missione!"},
+      {"speaker": "lolluz", "emote": "heart", "text": "Vecio, che sorpresa! Siamo in diretta con la chat... scherzo, ho spento tutto! Entra!"},
+      {"speaker": "fabeeo", "emote": "note", "text": "Che studio! Ring light, divano per gli ospiti, neon JUST CHATTING e il campanile di San Marco dalla finestra!"},
+      {"speaker": "lolluz", "emote": "dots", "text": "Qui faccio le reaction e chiacchiero con gli amici ogni sera. E ho sempre lo spritz pronto!"},
+      {"speaker": "fabeeo", "emote": "!", "text": "Sardina è stata rapita! Un incappucciato l'ha portata via e stiamo radunando la squadra."},
+      {"speaker": "lolluz", "emote": "sweat", "text": "Sardina?! Questa non è una trama da reaction, è una vera emergenza! Che spettacolo... cioè, che disastro!"},
+      {"speaker": "fabeeo", "emote": "?", "text": "Ci serve il tuo carisma. Vieni con noi?"},
+      {"speaker": "lolluz", "emote": "star", "text": "Ovvio! Spengo l'anello di luce e vi seguo. Sarà la più bella live della mia vita!"},
+      {"speaker": "fabeeo", "emote": "heart", "text": "Un altro compagno! Andiamo!"}
+    ]
+  },
+  "8": {
+    "room": "shoy", "hero": "lolluz", "ally": "shoy",
+    "title": "CAMERA DI SHOY", "subtitle": "Metropoli di notte - Piano 17",
+    "banner": "SHOY SI UNISCE ALLA SQUADRA!",
+    "lines": [
+      {"speaker": "lolluz", "emote": "!", "text": "Shoy! Sono Lolluz! Siamo in missione, apri!"},
+      {"speaker": "shoy", "emote": "dots", "text": "...Ehi. Entra. Non fare rumore, il gatto dorme."},
+      {"speaker": "lolluz", "emote": "star", "text": "Che atmosfera tuff! Neon viola, skate appeso, felpe nere, sneakers alla moda e la città di notte!"},
+      {"speaker": "shoy", "emote": "note", "text": "Qui si sta in silenzio e con stile. Ma sei venuto per qualcosa, vero?"},
+      {"speaker": "lolluz", "emote": "!", "text": "Sardina è stata rapita da un rapitore incappucciato. Stiamo riunendo la squadra!"},
+      {"speaker": "shoy", "emote": "angry", "text": "...Restate calmi. Chi tocca una di noi, tocca tutti. Io ci sono."},
+      {"speaker": "sardina", "emote": "!", "text": "[Messaggio segreto di Sardina] Aiuto Ruggio... il castello di Predappio è pieno di monitor pieni di codice!"},
+      {"speaker": "lolluz", "emote": "sweat", "text": "Ha mandato un messaggio! Presto, andiamo a cercare gli altri!"},
+      {"speaker": "shoy", "emote": "star", "text": "Mi prendo il cappuccio e arrivo. Guido io la traversata nella notte."}
+    ]
+  },
+  "9": {
+    "room": "karl", "hero": "shoy", "ally": "karl",
+    "title": "CAMERA DI KARL", "subtitle": "Sicilia - All'ombra dell'Etna",
+    "banner": "KARL SI UNISCE ALLA SQUADRA!",
+    "lines": [
+      {"speaker": "shoy", "emote": "dots", "text": "...Karl. Sono Shoy. Apri."},
+      {"speaker": "karl", "emote": "star", "text": "FERMO! Chi va là?! ...Ah, sei tu, Shoy! Entra, ma attento a non rompere lo scudo di Capitan America!"},
+      {"speaker": "shoy", "emote": "star", "text": "Mjolnir, il casco di Iron Man, il costume dell'Avenger sul manichino... e l'Etna in fiamme dietro."},
+      {"speaker": "karl", "emote": "note", "text": "Sono il LARPER di Marvel più forte di Sicilia! Cannolo? Stasera ci scappa anche una partita a Fortnite."},
+      {"speaker": "shoy", "emote": "!", "text": "Sardina è stata rapita da un incappucciato. Stiamo riunendo la squadra per ritrovarla."},
+      {"speaker": "karl", "emote": "angry", "text": "Rapita?! Questa è una missione degna degli Avengers! I Vendicatori non si tirano indietro!"},
+      {"speaker": "shoy", "emote": "?", "text": "Quindi vieni con noi?"},
+      {"speaker": "karl", "emote": "heart", "text": "ASSEMBLEEEE! Prendo lo scudo e vi seguo. Lo scudo LARP di Marvel non arretra mai!"},
+      {"speaker": "shoy", "emote": "star", "text": "...Bene. Andiamo da Jacopo."}
+    ]
+  },
+  "10": {
+    "room": "jacopo", "hero": "karl", "ally": "jacopo",
+    "title": "CAMERA DI JACOPO", "subtitle": "Sardegna - Costa Smeralda",
+    "banner": "JACOPO SI UNISCE ALLA SQUADRA!",
+    "lines": [
+      {"speaker": "karl", "emote": "!", "text": "Jacopo! Sono Karl! Siamo in missione, apri!"},
+      {"speaker": "jacopo", "emote": "note", "text": "Eia! Karl, che sorpresa! Entra, stavo registrando il video di oggi. Attento al microfono!"},
+      {"speaker": "karl", "emote": "star", "text": "Che postazione! PC con luci RGB, scaffali pieni di giochi, la bandiera dei Quattro Mori e il mare lì fuori!"},
+      {"speaker": "jacopo", "emote": "heart", "text": "Faccio video su YouTube dove gioco a tutto. E non può mancare un piatto di seadas con il miele!"},
+      {"speaker": "karl", "emote": "!", "text": "Sardina è stata rapita da un rapitore incappucciato! Stiamo riunendo la squadra!"},
+      {"speaker": "jacopo", "emote": "angry", "text": "Rapita?! Nessun livello ci ferma! Spengo la registrazione e vengo con voi!"},
+      {"speaker": "karl", "emote": "?", "text": "Ci aspetta un viaggio lungo."},
+      {"speaker": "jacopo", "emote": "star", "text": "E io sono pronto! Il pezzo da novanta ci sta aspettando a Roma: Ruggio!"},
+      {"speaker": "karl", "emote": "heart", "text": "ASSEMBLEEEE! Andiamo!"}
+    ]
+  },
+  "11": {
+    "room": "ruggio", "hero": "jacopo", "ally": "ruggio",
+    "title": "CAMERA DI RUGGIO", "subtitle": "Roma - Palestra di casa & EditLingo",
+    "banner": "RUGGIO SI UNISCE ALLA SQUADRA!",
+    "lines": [
+      {"speaker": "jacopo", "emote": "!", "text": "Ruggio! Sono Jacopo! Apri subito, c'è un'emergenza!"},
+      {"speaker": "ruggio", "emote": "star", "text": "Jacopo! Entra, stavo finendo la serie di trazioni. Aspetta, altre cinque ripetizioni... ecco!"},
+      {"speaker": "jacopo", "emote": "note", "text": "Sbarra per le trazioni, parallette, medaglie sulla mensola e il microfono da doppiatore! Roba da pro."},
+      {"speaker": "ruggio", "emote": "heart", "text": "Calisthenics, ITIS e montaggio sono la mia vita! Guarda, sto sviluppando EditLingo, un'app per imparare a editare."},
+      {"speaker": "jacopo", "emote": "dots", "text": "Con la tua voce DMAX potresti anche doppiare i trailer, sai?"},
+      {"speaker": "ruggio", "emote": "note", "text": "(Voce DMAX) IN UN MONDO DOVE GLI AMICI SONO IN PERICOLO... UN UOMO DEVE SCENDERE IN CAMPO!"},
+      {"speaker": "jacopo", "emote": "!", "text": "Serio, Ruggio: Sardina è stata rapita da un incappucciato! Tutti la stiamo cercando!"},
+      {"speaker": "ruggio", "emote": "angry", "text": "Sardina?! Quella con cui scherzo sempre in call?! Niente da fare: ci vado io, e faccio a pezzi chi l'ha presa!"},
+      {"speaker": "jacopo", "emote": "star", "text": "Era quello che speravo di sentire! Andiamo!"}
+    ]
+  },
+  "12": {
+    "room": "manuel", "hero": "ruggio", "ally": "manuel_damelia",
+    "squad": ["manueltrack", "sandy", "leo", "nadir", "nova", "fabeeo", "lolluz", "shoy", "karl", "jacopo"],
+    "title": "CAMERA DI MANUEL D'AMELIA", "subtitle": "Rieti - Il quartier generale della squadra",
+    "banner": "LA SQUADRA È FINALMENTE RIUNITA!",
+    "lines": [
+      {"speaker": "ruggio", "emote": "!", "text": "Manuel! Siamo tornati nella tua camera a Rieti e abbiamo portato tutta la squadra!"},
+      {"speaker": "manuel_damelia", "emote": "star", "text": "SIAMO TUTTI E 12 RIUNITI!! Tutti tranne Sardina... e chissà dov'è finito il rapitore!"},
+      {"speaker": "ruggio", "emote": "note", "text": "Questa camera mi fa sempre ridere: il pulsante d'argento di YouTube, i dinosauri di peluche e il tappeto verde!"},
+      {"speaker": "manuel_damelia", "emote": "heart", "text": "Qui faccio le mie reaction! E sul monitor c'è il Discord con tutti voi: la faida Bounty contro Manuel è solo un ricordo!"},
+      {"speaker": "ruggio", "emote": "angry", "text": "Hai ragione, Manuel. Bounty o non Bounty, ora siamo una squadra sola. Sardina è l'unica cosa che conta."},
+      {"speaker": "manuel_damelia", "emote": "?", "text": "Sei sicuro di voler guidare tu l'assalto a Predappio?"},
+      {"speaker": "ruggio", "emote": "star", "text": "Non temere Manuel, da questo momento guido io l'assalto a Predappio. Sardina, stiamo arrivando!!"},
+      {"speaker": "manuel_damelia", "emote": "heart", "text": "Allora andiamo tutti insieme! Che la squadra più forte del server si metta in marcia!"}
+    ]
+  },
+  "13": {
+    "room": "predappio_gate", "hero": "ruggio", "ally": "manuel_damelia",
+    "squad": ["manueltrack", "sandy", "leo", "nadir", "nova", "fabeeo", "lolluz", "shoy", "karl", "jacopo"],
+    "title": "PORTE DEL CASTELLO DI PREDAPPIO", "subtitle": "Notte - La tana del rapitore",
+    "banner": "ASSALTO AL CASTELLO SEGRETO!",
+    "lines": [
+      {"speaker": "ruggio", "emote": "star", "text": "Le mura di Predappio sono cadute! Siamo arrivati alla fine del cammino!"},
+      {"speaker": "manuel_damelia", "emote": "!", "text": "Davanti a noi c'è il portone del Castello Segreto! Sardina è lì dentro!"},
+      {"speaker": "karl", "emote": "angry", "text": "Gli Avengers non arretrano di un passo! Scudo in alto, squadra!"},
+      {"speaker": "shoy", "emote": "dots", "text": "...Stiamo attenti. Quel posto è pieno di trappole e monitor che lampeggiano."},
+      {"speaker": "ruggio", "emote": "angry", "text": "Resta solo la Sala del Trono nel Castello Segreto, Mondo 14. È ora di scoprire chi c'è dietro tutto questo!"},
+      {"speaker": "manuel_damelia", "emote": "heart", "text": "Siamo in tanti e siamo amici. Nessun rapitore può fermarci!"},
+      {"speaker": "ruggio", "emote": "star", "text": "Allora entriamo. Tutti insieme. SARDINA, ARRIVIAMO!"}
+    ]
+  }
+}

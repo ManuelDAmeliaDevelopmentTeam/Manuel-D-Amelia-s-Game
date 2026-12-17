@@ -47,6 +47,7 @@ Progetto strutturato in modo modulare e data-driven per consentire a qualsiasi a
 4. **4 Mostri Stile Super Mario & Blocchi `!`**: I nemici in tutti i 14 mondi sono al massimo 4 (`ping_slime` 1-stomp facile, `ban_drone`->`ban_core` guscio lanciabile stile tartaruga, `wall_crawler` che gira a 360° attaccato a piattaforme e soffitti, `troll_turret` nei tubi lancia-fiamme). I blocchi `!` (`"E"`) rilasciano monete o (al 5%) la Stellina Invincibilità (immune a tutto tranne il void).
 
 ## 3. Come Estendere il Gioco
+- **Filmati di sblocco (fine mondo 1..13)**: `game/scenes/world_clear_scene.py` (stage `title -> knock -> enter -> talk -> depart`). Dialoghi, camera e banner di ogni mondo sono in `data/unlock_scenes.json` (chiave = world_id; `room`, `hero`, `ally`, `squad`, `lines[{speaker, emote, text}]`). Le camere pixel art con oggetti caratteristici di ogni amico (e le loro animazioni) sono in `game/scenes/room_art.py`: per una nuova camera aggiungi builder + animator e registrali in `ROOMS`.
 - **Modificare un mondo o tema**: modifica `data/worlds.json`.
 - **Modificare il layout di un livello**: `game/platformer/level_generator.py` genera in modo deterministico ogni `(world_id, level_num)` partendo dal seed/tema del mondo; puoi aggiungere override manuali per specifici `(world_id, level_num)` dentro `CUSTOM_OVERRIDES`.
 - **Verificare dopo ogni modifica**: `python -m unittest discover -s tests -v`.
