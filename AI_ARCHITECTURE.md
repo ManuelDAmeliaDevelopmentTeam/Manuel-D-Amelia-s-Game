@@ -25,7 +25,7 @@ Progetto strutturato in modo modulare e data-driven per consentire a qualsiasi a
 │   │   ├── level.py                # Modello dati livello 2D (tile, ponti 'P', trampolini 'J', lame, portali, acqua/lava)
 │   │   ├── level_generator.py      # Generatore con 14 Biomi x 10 Archetipi (140 livelli distinti) e Portali Minigioco
 │   │   ├── player.py               # Fisica platform 2D (coyote time, stomp Mario, one-way 'P', trampolini 'J', parry/dash)
-│   │   ├── enemy.py                # Nemici originali 16x16 animati (ping_slime, ban_drone, troll_turret, spam_knight, hype_fairy)
+│   │   ├── enemy.py                # 4 mostri stile Super Mario 16x16 (ping_slime, ban_drone/ban_core, wall_crawler 360°, troll_turret)
 │   │   └── boss.py                 # Boss di fine mondo animati (Livello 10) + Dario Finale a 3 fasi
 │   ├── ui/
 │   │   ├── hud.py                  # Carte HP & Super stile Cuphead, Monete Stella (3 slot), boss bar, soundboard
@@ -44,7 +44,7 @@ Progetto strutturato in modo modulare e data-driven per consentire a qualsiasi a
 1. **Ruggio**: non inserire MAI riferimenti al sovrappeso. È semplicemente un ragazzo molto carino e super muscoloso di Roma, ITIS, Calisthenics, editor/EditLingo, doppiatore DMAX.
 2. **Plot Twist su Dario**: Dario non deve MAI essere indicato come il colpevole nei testi di UI, mappa o dialoghi prima dello scontro finale nel **Mondo 14 Livello 10** a Predappio.
 3. **Progressione Personaggi**: Ogni mondo (1..12) si gioca col personaggio sbloccato nel mondo precedente. Nei mondi finali (13 e 14) Ruggio guida il salvataggio di Sardina.
-4. **Nemici Originali 16x16**: I nemici base in tutti i 14 mondi usano il set originale pixelato (`ping_slime`, `ban_drone`, `troll_turret`, `spam_knight`, `hype_fairy`), diversi da quelli di Super Mario.
+4. **4 Mostri Stile Super Mario & Blocchi `!`**: I nemici in tutti i 14 mondi sono al massimo 4 (`ping_slime` 1-stomp facile, `ban_drone`->`ban_core` guscio lanciabile stile tartaruga, `wall_crawler` che gira a 360° attaccato a piattaforme e soffitti, `troll_turret` nei tubi lancia-fiamme). I blocchi `!` (`"E"`) rilasciano monete o (al 5%) la Stellina Invincibilità (immune a tutto tranne il void).
 
 ## 3. Come Estendere il Gioco
 - **Modificare un mondo o tema**: modifica `data/worlds.json`.

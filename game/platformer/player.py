@@ -44,6 +44,8 @@ class PlatformPlayer:
         self.max_hp = 3
         self.super_cards = 2.0  # 0.0 .. 5.0 (3.0 = EX Super!)
         self.invuln = 0.0
+        self.star_timer = 0.0
+        self.hit_eblock_pos: tuple[int, int] | None = None
         self.dash_timer = 0.0
         self.dash_cd = 0.0
         self.shoot_cd = 0.0
@@ -80,6 +82,7 @@ class PlatformPlayer:
         """Aggiorna fisica del giocatore. Restituisce 'qblock_hit' o 'fell' se necessario."""
         self.anim_t += dt
         self.invuln = max(0.0, self.invuln - dt)
+        self.star_timer = max(0.0, self.star_timer - dt)
         self.dash_cd = max(0.0, self.dash_cd - dt)
         self.shoot_cd = max(0.0, self.shoot_cd - dt)
         self.coyote_timer = max(0.0, self.coyote_timer - dt)
@@ -106,7 +109,8 @@ class PlatformPlayer:
         if self.dash_timer > 0:
             self.dash_timer -= dt
         else:
-            target_vx = snap.move_x * 320.0
+            speed_mult = 1.32 if self.star_timer > 0 else 1.0
+            target_vx = snap.move_x * 320.0 * speed_mult
             accel = 2400.0 if self.on_ground else 1650.0
             if self.vx < target_vx:
                 self.vx = min(target_vx, self.vx + accel * dt)
@@ -307,6 +311,11 @@ class PlatformPlayer:
                 if level.is_solid(c, row):
                     self.y = float((row + 1) * TILE_SIZE) + self.h + 0.1
                     self.vy = 0.0
+                    if 0 <= row < level.rows and 0 <= c < level.cols and level.grid[row][c] == "E":
+                        level.grid[row][c] = "X"
+                        self.hit_eblock_pos = (c, row)
+                        audio.play_sfx("coin")
+                        return "eblock_hit"
                     if 0 <= row < level.rows and 0 <= c < level.cols and level.grid[row][c] == "Q":
                         level.grid[row][c] = "U"
                         audio.play_sfx("coin")
@@ -332,7 +341,7 @@ class PlatformPlayer:
                     self.on_ground = True
 
     def take_damage(self, audio, vfx) -> bool:
-        if self.invuln > 0:
+        if self.star_timer > 0 or self.invuln > 0:
             return False
         self.hp -= 1
         self.invuln = 0.95

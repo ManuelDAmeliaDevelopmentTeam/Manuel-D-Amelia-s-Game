@@ -113,13 +113,23 @@ class EnemySpawn:
 
 
 @dataclass
+class StarPowerup:
+    x: float
+    y: float
+    vx: float = 145.0
+    vy: float = -340.0
+    collected: bool = False
+    life: float = 18.0
+
+
+@dataclass
 class LevelData:
     world_id: int
     level_num: int
     cols: int
     rows: int = LEVEL_ROWS
     # grid[r][c]: "" (air), "G" (ground), "B" (brick), "P" (one-way bridge), "J" (trampoline),
-    # "F" (fake brick), "D" (decorative pillar), "Q" (qblock), "U" (qused), "S" (spike), "A" (pipe solid)
+    # "F" (fake brick), "D" (decorative pillar), "Q" (qblock), "U" (qused), "E" (! block), "X" (used !), "S" (spike), "A" (pipe solid)
     grid: list[list[str]] = field(default_factory=list)
     spawn_x: float = 120.0
     spawn_y: float = 480.0
@@ -156,4 +166,4 @@ class LevelData:
             return False
         if row >= self.rows:
             return False
-        return self.grid[row][col] in ("G", "B", "Q", "U", "A")
+        return self.grid[row][col] in ("G", "B", "Q", "U", "E", "X", "A")

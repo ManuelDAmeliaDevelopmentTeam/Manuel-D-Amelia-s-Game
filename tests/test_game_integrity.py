@@ -33,7 +33,7 @@ EXPECTED_CHARACTERS = {
     "dario",
 }
 
-ORIGINAL_ENEMY_KINDS = {"ping_slime", "ban_drone", "troll_turret", "spam_knight", "hype_fairy"}
+ORIGINAL_ENEMY_KINDS = {"ping_slime", "ban_drone", "wall_crawler", "troll_turret"}
 
 
 class TestGame2DIntegrity(unittest.TestCase):
@@ -101,16 +101,64 @@ class TestGame2DIntegrity(unittest.TestCase):
         self.assertFalse(turret.hidden_in_tube)
         self.assertGreater(turret.rect.height, 20)
 
-        # Verifica 3 vite e nemici molto più potenti e numerosi
+        # Verifica 4 tipi di mostri stile Super Mario, blocchi '!' e Stellina Invincibilità
+        from game.core.input_manager import InputSnapshot
+        from game.platformer.level import TILE_SIZE, LevelData
         from game.platformer.player import PlatformPlayer
 
         pl = PlatformPlayer(100.0, 400.0, (255, 255, 255))
         self.assertEqual(pl.max_hp, 3)
         self.assertEqual(pl.hp, 3)
-        sk = PixelEnemy("spam_knight", 400.0, 480.0)
-        self.assertGreaterEqual(sk.hp, 12)
-        self.assertEqual(sk.stomp(), "damaged")
-        self.assertTrue(sk.alive)
+
+        # 1. ping_slime: 1 salto sopra -> sconfitto subito
+        ps = PixelEnemy("ping_slime", 400.0, 480.0)
+        self.assertEqual(ps.stomp(), "killed")
+        self.assertFalse(ps.alive)
+
+        # 2. ban_drone -> ban_core (tartaruga): schiacci e lanci il guscio
+        bd = PixelEnemy("ban_drone", 400.0, 480.0)
+        self.assertEqual(bd.stomp(), "shelled")
+        self.assertEqual(bd.kind, "ban_core")
+        self.assertFalse(bd.core_moving)
+        bd.kick(1.0)
+        self.assertTrue(bd.core_moving)
+        self.assertGreater(bd.vx, 300.0)
+
+        # 3. wall_crawler: gira a 360 gradi attorno a una piattaforma restando attaccato al soffitto
+        crawl_lvl = LevelData(world_id=1, level_num=1, cols=20, rows=15)
+        crawl_lvl.grid = [["" for _ in range(20)] for _ in range(15)]
+        for cc in range(6, 10):
+            crawl_lvl.grid[8][cc] = "B"
+        wc = PixelEnemy("wall_crawler", 7 * TILE_SIZE + 24, 8 * TILE_SIZE, facing_left=False)
+        angles_seen = set()
+        for _ in range(280):
+            wc.update(1 / 60, crawl_lvl, 100.0, [])
+            angles_seen.add(wc.angle_deg)
+        self.assertIn(0.0, angles_seen)
+        self.assertIn(180.0, angles_seen)  # Ha camminato a testa in giù sul soffitto!
+        self.assertTrue(90.0 in angles_seen or 270.0 in angles_seen)
+
+        # 4. Blocco '!' ("E") -> "X" e Stellina invincibilità (immune a tutto tranne il void)
+        lvl_e = build_level(1, 2)
+        self.assertTrue(any(lvl_e.grid[r][c] == "E" for r in range(15) for c in range(lvl_e.cols)))
+        e_lvl = LevelData(world_id=1, level_num=1, cols=10, rows=15)
+        e_lvl.grid = [["" for _ in range(10)] for _ in range(15)]
+        e_lvl.grid[6][4] = "E"
+        pl_e = PlatformPlayer(4 * TILE_SIZE + 24, 7 * TILE_SIZE + pl.h - 2, (255, 255, 255))
+        pl_e.vy = -300.0
+        ev_e = pl_e._resolve_y(e_lvl, pl_e.y + 10, self.engine.audio, self.engine.vfx)
+        self.assertEqual(ev_e, "eblock_hit")
+        self.assertEqual(e_lvl.grid[6][4], "X")
+
+        pl_e.star_timer = 10.0
+        self.assertFalse(pl_e.take_damage(self.engine.audio, self.engine.vfx))
+        self.assertEqual(pl_e.hp, 3)
+        pl_e.y = e_lvl.rows * TILE_SIZE + 120
+        self.assertEqual(
+            pl_e.update(1 / 60, InputSnapshot(), e_lvl, 0.0, [], [], [], self.engine.audio, self.engine.vfx),
+            "fell",
+        )
+        self.assertGreaterEqual(len(self.engine.assets.star_powerup_frames), 4)
         self.assertGreaterEqual(len(build_level(1, 2).enemy_spawns), 10)
 
         # Verifica che tutti gli sprite animati esistano con le dimensioni corrette

@@ -198,6 +198,7 @@ class AssetManager:
         self.red_coin_frames: list[pygame.Surface] = []
         self.world_fruit_frames: dict[int, list[pygame.Surface]] = {}
         self.star_coin_frames: list[pygame.Surface] = []
+        self.star_powerup_frames: list[pygame.Surface] = []
         self.fruit_frames: list[pygame.Surface] = []
         self.checkpoint_frames: list[pygame.Surface] = []
         self.goal_sprite: pygame.Surface | None = None
@@ -230,7 +231,7 @@ class AssetManager:
                 self.hero_sprites[(cid, pose, True)] = l
 
         self._load_tiny_enemies()
-        for kind in ("ping_slime", "ban_drone", "ban_core", "troll_turret", "spam_knight", "hype_fairy"):
+        for kind in ("ping_slime", "ban_drone", "ban_core", "wall_crawler", "troll_turret"):
             for f in range(4):
                 r = self._generate_enemy_16(kind, f, variant=0)
                 l = pygame.transform.flip(r, True, False)
@@ -246,6 +247,7 @@ class AssetManager:
 
         for i in range(4):
             self.star_coin_frames.append(self._generate_star_coin_16(i))
+            self.star_powerup_frames.append(self._generate_star_powerup_16(i))
             self.red_coin_frames.append(self._generate_coin_16(i, red=True))
 
         pa_root = get_resource_root() / "assets" / "pixel_adventure"
@@ -479,10 +481,8 @@ class AssetManager:
         sheet_map = {
             "ping_slime": ("Toad_16x16.png", 1, 4),
             "ban_drone": ("Beholder_16x16.png", 1, 4),
-            "ban_core": ("Spider_16x16.png", 1, 4),
+            "wall_crawler": ("Spider_16x16.png", 1, 4),
             "troll_turret": ("Imp_16x16.png", 0, 8),
-            "spam_knight": ("Necromancer_16x16.png", 1, 0),
-            "hype_fairy": ("Ghost_16x16.png", 1, 4),
         }
         if kind in sheet_map and sheet_map[kind][0] in self._enemy_sheets:
             sname, dir_row, col_base = sheet_map[kind]
@@ -748,6 +748,38 @@ class AssetManager:
         if box3_path.exists():
             self.crate_decor = pygame.transform.scale(self._load_img(box3_path), (44, 40))
 
+    def _generate_star_powerup_16(self, frame: int) -> pygame.Surface:
+        """Stellina Invincibilità stile Super Mario (16x16 -> 48x48, 4 frame arcobaleno)."""
+        ink = (20, 14, 24)
+        palettes = [
+            ((255, 224, 48), (255, 255, 200)),
+            ((80, 240, 255), (225, 255, 255)),
+            ((255, 110, 220), (255, 225, 250)),
+            ((120, 255, 130), (235, 255, 235)),
+        ]
+        fill, hi = palettes[frame % len(palettes)]
+        grid = [
+            ".......OO.......",
+            "......OYYO......",
+            "......OWYO......",
+            ".....OWYYYO.....",
+            ".OOOOOYYYYOOOOO.",
+            "OYYYYYYYYYYYYYYO",
+            ".OYYYOYYYYOYYYO.",
+            "..OYYOYYYYOYYO..",
+            "...OYYYYYYYYO...",
+            "...OYYYYYYYYO..",
+            "..OYYYYYYYYYYO..",
+            "..OYYYYOOYYYYO..",
+            ".OYYYYO..OYYYYO.",
+            ".OYYOO....OOYYO.",
+            ".OOO........OOO.",
+            "................",
+        ]
+        # Pad row 9 to 16 chars
+        grid[9] = "...OYYYYYYYYO..."
+        return _draw_pixel_grid(grid, {".": None, "O": ink, "Y": fill, "W": hi}, scale=3)
+
     def _generate_star_coin_16(self, frame: int) -> pygame.Surface:
         """Moneta Stella collezionabile 16x16 animata (4 frame rotazione)."""
         if frame in (0, 2):
@@ -886,6 +918,29 @@ class AssetManager:
         if "qused" not in tiles:
             qu_grid = ["OOOOOOOOOOOOOOOO"] + ["OLLLLLLLLLLLLLLO"] * 14 + ["OOOOOOOOOOOOOOOO"]
             tiles["qused"] = _draw_pixel_grid(qu_grid, {"O": (88, 72, 62), "L": (122, 104, 88)}, scale=3)
+
+        # Blocco '!' stile Super Mario (rilascia monete o Stellina al 5%)
+        e_grid = [
+            "OOOOOOOOOOOOOOOO",
+            "OYYYYYYYYYYYYYYO",
+            "OYOYYYYOOYYYYOYO",
+            "OYYYYYOOOOYYYYYO",
+            "OYYYYYOOOOYYYYYO",
+            "OYYYYYOOOOYYYYYO",
+            "OYYYYYOOOOYYYYYO",
+            "OYYYYYYOOYYYYYYO",
+            "OYYYYYYOOYYYYYYO",
+            "OYYYYYYYYYYYYYYO",
+            "OYYYYYYOOYYYYYYO",
+            "OYYYYYYOOYYYYYYO",
+            "OYYYYYYYYYYYYYYO",
+            "OYOYYYYYYYYYYOYO",
+            "OYYYYYYYYYYYYYYO",
+            "OOOOOOOOOOOOOOOO",
+        ]
+        tiles["eblock"] = _draw_pixel_grid(e_grid, {"O": ink, "Y": (255, 196, 36)}, scale=3)
+        eu_grid = ["OOOOOOOOOOOOOOOO"] + ["OLLLLLLLLLLLLLLO"] * 14 + ["OOOOOOOOOOOOOOOO"]
+        tiles["eused"] = _draw_pixel_grid(eu_grid, {"O": (70, 56, 48), "L": (108, 92, 78)}, scale=3)
         if "spike" not in tiles:
             s_grid = [
                 "................", "................", ".......OO.......", "..OO...OO...OO..",

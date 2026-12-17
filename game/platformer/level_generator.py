@@ -19,19 +19,19 @@ from game.platformer.level import (
 
 BIOME_SPECS: dict[int, dict] = {
     1: {"liquid": "water", "base_enemies": ["ping_slime", "ban_drone"], "roof_bias": 0.15, "saw_bias": 0.2},
-    2: {"liquid": "water", "base_enemies": ["ping_slime", "hype_fairy"], "roof_bias": 0.10, "saw_bias": 0.25},
-    3: {"liquid": "void", "base_enemies": ["spam_knight", "hype_fairy"], "roof_bias": 0.10, "saw_bias": 0.35},
-    4: {"liquid": "water", "base_enemies": ["ping_slime", "ban_drone", "spam_knight"], "roof_bias": 0.20, "saw_bias": 0.25},
-    5: {"liquid": "void", "base_enemies": ["ban_drone", "hype_fairy"], "roof_bias": 0.25, "saw_bias": 0.45},
-    6: {"liquid": "water", "base_enemies": ["ban_drone", "spam_knight"], "roof_bias": 0.10, "saw_bias": 0.30},
-    7: {"liquid": "water", "base_enemies": ["ping_slime", "spam_knight"], "roof_bias": 0.20, "saw_bias": 0.45},
-    8: {"liquid": "void", "base_enemies": ["hype_fairy", "ban_drone"], "roof_bias": 0.55, "saw_bias": 0.55},
-    9: {"liquid": "void", "base_enemies": ["spam_knight", "ban_drone"], "roof_bias": 0.25, "saw_bias": 0.55},
-    10: {"liquid": "lava", "base_enemies": ["spam_knight", "hype_fairy"], "roof_bias": 0.15, "saw_bias": 0.65},
-    11: {"liquid": "water", "base_enemies": ["ping_slime", "hype_fairy"], "roof_bias": 0.10, "saw_bias": 0.30},
-    12: {"liquid": "void", "base_enemies": ["spam_knight", "ban_drone"], "roof_bias": 0.20, "saw_bias": 0.60},
-    13: {"liquid": "lava", "base_enemies": ["spam_knight", "hype_fairy"], "roof_bias": 0.70, "saw_bias": 0.75},
-    14: {"liquid": "lava", "base_enemies": ["spam_knight", "hype_fairy", "ban_drone"], "roof_bias": 0.80, "saw_bias": 0.85},
+    2: {"liquid": "water", "base_enemies": ["ping_slime", "wall_crawler"], "roof_bias": 0.10, "saw_bias": 0.25},
+    3: {"liquid": "void", "base_enemies": ["ban_drone", "wall_crawler"], "roof_bias": 0.10, "saw_bias": 0.35},
+    4: {"liquid": "water", "base_enemies": ["ping_slime", "ban_drone", "wall_crawler"], "roof_bias": 0.20, "saw_bias": 0.25},
+    5: {"liquid": "void", "base_enemies": ["ban_drone", "wall_crawler"], "roof_bias": 0.25, "saw_bias": 0.45},
+    6: {"liquid": "water", "base_enemies": ["ban_drone", "ping_slime"], "roof_bias": 0.10, "saw_bias": 0.30},
+    7: {"liquid": "water", "base_enemies": ["ping_slime", "wall_crawler"], "roof_bias": 0.20, "saw_bias": 0.45},
+    8: {"liquid": "void", "base_enemies": ["wall_crawler", "ban_drone"], "roof_bias": 0.55, "saw_bias": 0.55},
+    9: {"liquid": "void", "base_enemies": ["ping_slime", "ban_drone", "wall_crawler"], "roof_bias": 0.25, "saw_bias": 0.55},
+    10: {"liquid": "lava", "base_enemies": ["ban_drone", "wall_crawler"], "roof_bias": 0.15, "saw_bias": 0.65},
+    11: {"liquid": "water", "base_enemies": ["ping_slime", "wall_crawler"], "roof_bias": 0.10, "saw_bias": 0.30},
+    12: {"liquid": "void", "base_enemies": ["ping_slime", "ban_drone", "wall_crawler"], "roof_bias": 0.20, "saw_bias": 0.60},
+    13: {"liquid": "lava", "base_enemies": ["ban_drone", "wall_crawler"], "roof_bias": 0.70, "saw_bias": 0.75},
+    14: {"liquid": "lava", "base_enemies": ["ping_slime", "ban_drone", "wall_crawler"], "roof_bias": 0.80, "saw_bias": 0.85},
 }
 
 # Ogni livello (1..10) enfatizza un mix diverso di meccaniche, parametrizzato dal RNG per essere sempre unico
@@ -248,14 +248,14 @@ def build_level(world_id: int, level_num: int) -> LevelData:
             _add_pillar(grid, c + pit_w, br_r, 15)
             hi_r = br_r - rng.randint(3, 4)
             _add_bridge(grid, c + 4, c + pit_w, hi_r)
-            grid[hi_r][c + 2 + pit_w // 2] = "Q"
+            grid[hi_r][c + 2 + pit_w // 2] = "E"
             if 1 not in star_placed and c > gauntlet_end // 2:
                 coins.append(CoinObject((c + 2 + pit_w // 2) * TILE_SIZE + 24, (hi_r - 2) * TILE_SIZE, star_index=1))
                 star_placed.add(1)
             else:
                 coins.append(CoinObject((c + 2 + pit_w // 2) * TILE_SIZE + 24, (br_r - 2) * TILE_SIZE, is_pink_parry=True))
             _spawn_fruit_arc(coins, c + 3, max(3, pit_w - 2), br_r - 1)
-            enemies.append(EnemySpawn("hype_fairy", (c + 2 + pit_w // 2) * TILE_SIZE, (br_r - 1) * TILE_SIZE))
+            enemies.append(EnemySpawn("ban_drone", (c + 2 + pit_w // 2) * TILE_SIZE, br_r * TILE_SIZE))
             cur_g = 13
             _fill_ground(grid, c + 2 + pit_w, c + 4 + pit_w, cur_g)
             c += pit_w + 4
@@ -371,13 +371,13 @@ def build_level(world_id: int, level_num: int) -> LevelData:
             isl_rows = [rng.randint(9, 11), rng.randint(6, 8), rng.randint(9, 11)]
             for idx_i, (isl_c, isl_r) in enumerate([(c + 3, isl_rows[0]), (c + 7, isl_rows[1]), (c + 11, isl_rows[2])]):
                 for k in range(3):
-                    grid[isl_r][isl_c + k] = "Q" if (k == 1 and idx_i == 1) else "B"
+                    grid[isl_r][isl_c + k] = "E" if (k == 1 and idx_i == 1) else "B"
                 coins.append(CoinObject((isl_c + 1) * TILE_SIZE + 24, (isl_r - 2) * TILE_SIZE))
             coins.append(CoinObject((c + 6) * TILE_SIZE, (isl_rows[1] - 1) * TILE_SIZE, is_pink_parry=True))
             if 1 not in star_placed:
                 coins.append(CoinObject((c + 8) * TILE_SIZE + 24, (isl_rows[1] - 3) * TILE_SIZE, star_index=1))
                 star_placed.add(1)
-            enemies.append(EnemySpawn("hype_fairy", (c + 10) * TILE_SIZE, isl_rows[2] * TILE_SIZE))
+            enemies.append(EnemySpawn("wall_crawler", (c + 12) * TILE_SIZE + 24, isl_rows[2] * TILE_SIZE))
             cur_g = 13
             _fill_ground(grid, c + 14, c + 16, cur_g)
             c += 16
@@ -455,7 +455,7 @@ def build_level(world_id: int, level_num: int) -> LevelData:
             if 0 not in star_placed:
                 coins.append(CoinObject((c + 7) * TILE_SIZE + 24, 5 * TILE_SIZE, star_index=0))
                 star_placed.add(0)
-            enemies.append(EnemySpawn("hype_fairy", (c + 8) * TILE_SIZE, 10 * TILE_SIZE))
+            enemies.append(EnemySpawn("ban_drone", (c + 7) * TILE_SIZE + 24, 10 * TILE_SIZE))
             cur_g = 13
             _fill_ground(grid, c + 13, c + 15, cur_g)
             c += 15
@@ -468,7 +468,7 @@ def build_level(world_id: int, level_num: int) -> LevelData:
                 _add_bridge(grid, pc - 1, pc + 2, rng.choice([6, 7]))
             decorations.append(("fire", (c + 5) * TILE_SIZE + 16, fl_r * TILE_SIZE))
             decorations.append(("fire", (c + 9) * TILE_SIZE + 16, fl_r * TILE_SIZE))
-            enemies.append(EnemySpawn("spam_knight", (c + 6) * TILE_SIZE, fl_r * TILE_SIZE))
+            enemies.append(EnemySpawn("ping_slime", (c + 6) * TILE_SIZE, fl_r * TILE_SIZE))
             coins.append(CoinObject((c + 7) * TILE_SIZE + 24, 5 * TILE_SIZE))
             cur_g = fl_r
             c += 14
@@ -478,12 +478,13 @@ def build_level(world_id: int, level_num: int) -> LevelData:
             for step in range(3):
                 _fill_ground(grid, c + 2 + step * 2, c + 4 + step * 2, base_step - step)
             br_k = base_step - 5
-            _add_bridge(grid, c + 7, c + 12, br_k)
-            grid[br_k][c + 9] = "Q"
+            for bc in range(c + 7, c + 12):
+                grid[br_k][bc] = "B"
+            grid[br_k][c + 9] = "E"
             decorations.append(("fire", (c + 2) * TILE_SIZE + 16, base_step * TILE_SIZE))
             if rng.random() < spec["saw_bias"]:
                 saws.append(SawHazard(x=(c + 9) * TILE_SIZE, y=(br_k + 2) * TILE_SIZE, dx=110.0, dy=0.0, speed=2.3))
-            enemies.append(EnemySpawn("spam_knight", (c + 8) * TILE_SIZE, (base_step - 2) * TILE_SIZE))
+            enemies.append(EnemySpawn("wall_crawler", (c + 8) * TILE_SIZE + 24, br_k * TILE_SIZE))
             enemies.append(EnemySpawn(ek2, (c + 11) * TILE_SIZE, base_step * TILE_SIZE))
             cur_g = base_step
             c += 15
@@ -494,7 +495,7 @@ def build_level(world_id: int, level_num: int) -> LevelData:
             r2 = rng.choice([6, 7])
             _add_bridge(grid, c + 1, c + 5, r1)
             _add_bridge(grid, c + 6, c + span - 1, r2)
-            grid[r2][c + span // 2 + 1] = "Q"
+            grid[r2][c + span // 2 + 1] = "E"
             decorations.append(("crate", (c + 2) * TILE_SIZE + 24, cur_g * TILE_SIZE))
             _spawn_fruit_arc(coins, c + 2, max(3, span - 5), r1 - 1)
             enemies.append(EnemySpawn(ek1, (c + span // 2) * TILE_SIZE, cur_g * TILE_SIZE))
@@ -522,14 +523,22 @@ def build_level(world_id: int, level_num: int) -> LevelData:
         placed_col = False
         for rr in range(5, 14):
             if grid[rr][ec] in ("G", "B", "P") and grid[rr - 1][ec] == "" and grid[rr - 2][ec] == "":
-                ek_extra = rng.choice(["ping_slime", "ban_drone", "spam_knight", "hype_fairy"] if (world_id >= 2 or level_num >= 2) else ["ping_slime", "ban_drone", "hype_fairy"])
+                if grid[rr][ec] == "B":
+                    ek_extra = rng.choice(["wall_crawler", "ping_slime", "ban_drone"])
+                else:
+                    ek_extra = rng.choice(["ping_slime", "ban_drone"])
                 enemies.append(EnemySpawn(ek_extra, ec * TILE_SIZE + 24, rr * TILE_SIZE))
                 occupied_cols.add(ec)
                 placed_col = True
                 break
-        if not placed_col and grid[13][ec] == "" and rng.random() < 0.75:
-            enemies.append(EnemySpawn("hype_fairy", ec * TILE_SIZE + 24, rng.choice([7, 8, 9]) * TILE_SIZE))
-            occupied_cols.add(ec)
+        if not placed_col and grid[13][ec] == "" and rng.random() < 0.35:
+            # Crea un blocco volante con un wall_crawler sopra che gira a 360 gradi!
+            plat_r = rng.choice([8, 9])
+            if ec + 2 < gauntlet_end - 2 and grid[plat_r][ec] == "" and grid[plat_r][ec + 1] == "":
+                grid[plat_r][ec] = "B"
+                grid[plat_r][ec + 1] = "E" if rng.random() < 0.5 else "B"
+                enemies.append(EnemySpawn("wall_crawler", ec * TILE_SIZE + 24, plat_r * TILE_SIZE))
+                occupied_cols.add(ec)
 
     # Guarantee Star Coins 0 & 1 exist in main level (Star Coin 2 = Bonus Minigame Room!)
     for sidx, fx in ((0, rng.randint(18, 28) * TILE_SIZE), (1, max(30, gauntlet_end - rng.randint(10, 18)) * TILE_SIZE)):

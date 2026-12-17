@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import random
 from typing import Any
 
 import pygame
@@ -11,7 +12,7 @@ from game.core.fonts import get_font, get_title_font
 from game.core.scene import BaseScene
 from game.platformer.boss import WorldBoss
 from game.platformer.enemy import EnemyProjectile, PixelEnemy
-from game.platformer.level import TILE_SIZE, LevelData
+from game.platformer.level import TILE_SIZE, LevelData, StarPowerup
 from game.platformer.level_generator import build_level
 from game.platformer.player import PlatformPlayer, PlayerShot
 from game.ui.cutscene_overlay import CutsceneOverlay
@@ -98,6 +99,7 @@ class LevelScene(BaseScene):
         self.level = build_level(self.world_id, self.level_num)
         self.player = PlatformPlayer(self.level.spawn_x, self.level.spawn_y, tuple(char.palette["shot"]))
         self.enemies = [PixelEnemy(es.kind, es.x, es.y) for es in self.level.enemy_spawns]
+        self.star_powerups: list[StarPowerup] = []
         self.player_shots.clear()
         self.enemy_shots.clear()
         self.checkpoint_reached = False
@@ -244,6 +246,22 @@ class LevelScene(BaseScene):
 
         if ev == "qblock_hit":
             self.engine.state.coins += 1
+        elif ev == "eblock_hit":
+            bc, br = self.player.hit_eblock_pos or (
+                int(self.player.x // TILE_SIZE),
+                max(0, int((self.player.y - self.player.h) // TILE_SIZE)),
+            )
+            bx = bc * TILE_SIZE + 24
+            by = br * TILE_SIZE
+            if random.random() < 0.05:
+                self.star_powerups.append(StarPowerup(x=bx, y=by - 6, vx=145.0, vy=-360.0))
+                self.engine.audio.play_sfx("super")
+                self.engine.vfx.emit_burst(bx, by, (255, 230, 60), count=22, speed=220)
+                self.engine.vfx.spawn_text(bx, by - 24, "STELLINA!!", (255, 240, 80), scale=1.15)
+            else:
+                self.engine.state.coins += 3
+                self.engine.vfx.emit_burst(bx, by, (255, 215, 0), count=14, speed=160)
+                self.engine.vfx.spawn_text(bx, by - 16, "+3 MONETE!", (255, 215, 0))
         elif ev == "fell" or self.player.hp <= 0:
             self._respawn()
             return
@@ -354,9 +372,16 @@ class LevelScene(BaseScene):
                         other.alive = False
                         self.engine.audio.play_sfx("stomp")
                         self.engine.vfx.emit_burst(other.x, other.y - 20, (255, 215, 0), count=14, speed=180)
+                        self.engine.vfx.spawn_text(other.x, other.y - 44, "STRIKE!", (255, 220, 80))
             if self.player.rect.colliderect(en.rect):
-                if self.player.vy > 0 and self.player.y - 16 <= en.rect.top + 18:
-                    res = en.stomp()
+                if self.player.star_timer > 0:
+                    en.alive = False
+                    self.engine.audio.play_sfx("stomp")
+                    self.engine.vfx.emit_burst(en.x, en.y - 20, (255, 235, 70), count=18, speed=210)
+                    self.engine.vfx.spawn_text(en.x, en.y - 44, "STAR KO!", (255, 240, 90))
+                elif self.player.vy > 0 and self.player.y - 16 <= en.rect.top + 18:
+                    kick_dir = 1.0 if self.player.x <= en.x else -1.0
+                    res = en.stomp(kick_dir)
                     if res == "hurt_player":
                         self.player.take_damage(self.engine.audio, self.engine.vfx)
                     else:
@@ -367,11 +392,42 @@ class LevelScene(BaseScene):
                         self.engine.vfx.emit_burst(en.x, en.y - 20, (255, 255, 255), count=12, speed=150)
                 else:
                     if en.kind == "ban_core" and not en.core_moving:
-                        en.stomp()
-                        en.vx = 360.0 if self.player.x < en.x else -360.0
+                        en.kick(1.0 if self.player.x < en.x else -1.0)
                         self.engine.audio.play_sfx("stomp")
                     else:
                         self.player.take_damage(self.engine.audio, self.engine.vfx)
+
+        # Update Star Powerups (bouncing Mario Starman!)
+        alive_stars: list[StarPowerup] = []
+        for sp in self.star_powerups:
+            if sp.collected:
+                continue
+            sp.life -= dt
+            if sp.life <= 0 or sp.y > self.level.rows * TILE_SIZE + 80:
+                continue
+            sp.vy = min(700.0, sp.vy + 960.0 * dt)
+            nx = sp.x + sp.vx * dt
+            col_ahead = int((nx + (18 if sp.vx > 0 else -18)) // TILE_SIZE)
+            row_mid = int((sp.y - 18) // TILE_SIZE)
+            if self.level.is_solid(col_ahead, row_mid) or nx < 24 or nx > self.level.pixel_width - 24:
+                sp.vx = -sp.vx
+            else:
+                sp.x = nx
+            ny = sp.y + sp.vy * dt
+            if sp.vy >= 0 and self.level.is_solid(int(sp.x // TILE_SIZE), int(ny // TILE_SIZE)):
+                sp.y = float(int(ny // TILE_SIZE) * TILE_SIZE)
+                sp.vy = -440.0
+            else:
+                sp.y = ny
+            if math.hypot(sp.x - self.player.x, sp.y - (self.player.y - 28)) < 38:
+                sp.collected = True
+                self.player.star_timer = 12.0
+                self.engine.audio.play_sfx("super")
+                self.engine.vfx.emit_burst(sp.x, sp.y, (255, 235, 60), count=28, speed=260)
+                self.engine.vfx.spawn_text(self.player.x, self.player.y - 76, "STELLA INVINCIBILE!", (255, 240, 80), scale=1.25, life=1.8)
+                continue
+            alive_stars.append(sp)
+        self.star_powerups = alive_stars
 
         alive_shots: list[PlayerShot] = []
         for sh in self.player_shots:
@@ -446,6 +502,7 @@ class LevelScene(BaseScene):
         self.player.vy = 0.0
         self.player.hp = self.player.max_hp
         self.player.invuln = 1.6
+        self.player.star_timer = 0.0
         self.enemy_shots.clear()
         if self.boss and self.boss.active and not self.boss.defeated:
             self.boss.hp = self.boss.max_hp
@@ -504,7 +561,7 @@ class LevelScene(BaseScene):
                 dy_w = int(math.sin(self.t * 4.5 + (wx0 + wave_x) * 0.05) * 3)
                 pygame.draw.rect(surface, crest_col, (wx0 + wave_x, wy + 6 + dy_w, 16, 6))
 
-        tile_map = {"B": "brick", "Q": "qblock", "U": "qused", "S": "spike", "P": "bridge"}
+        tile_map = {"B": "brick", "Q": "qblock", "U": "qused", "E": "eblock", "X": "eused", "S": "spike", "P": "bridge"}
         any_secret_revealed = any(sec.revealed for sec in self.level.secrets)
         fake_brick_revealed = None
         if any_secret_revealed:
@@ -664,7 +721,17 @@ class LevelScene(BaseScene):
             if not en.alive or en.kind == "troll_turret":
                 continue
             espr = self.engine.assets.get_enemy_sprite(en.kind, eframe, en.facing_left, world_id=self.world_id)
-            surface.blit(espr, (int(en.x - cx - 24), int(en.y - 48 + sy)))
+            if en.kind == "wall_crawler" and en.angle_deg != 0.0:
+                espr = pygame.transform.rotate(espr, en.angle_deg)
+                er = espr.get_rect(center=(int(en.rect.centerx - cx), int(en.rect.centery + sy)))
+                surface.blit(espr, er.topleft)
+            else:
+                surface.blit(espr, (int(en.x - cx - 24), int(en.y - 48 + sy)))
+
+        for sp in self.star_powerups:
+            if not sp.collected and self.engine.assets.star_powerup_frames:
+                sf = self.engine.assets.star_powerup_frames[int(self.t * 12) % len(self.engine.assets.star_powerup_frames)]
+                surface.blit(sf, (int(sp.x - cx - 24), int(sp.y - 42 + sy)))
 
         if self.world_id == 14 and self.boss:
             cage_x, cage_y = int(self.level.goal_x - cx), int(13 * TILE_SIZE - 96 + sy)
@@ -685,7 +752,17 @@ class LevelScene(BaseScene):
             )
             surface.blit(bspr, (int(self.boss.x - cx - bspr.get_width() // 2), int(self.boss.y - bspr.get_height() + 8 + sy)))
 
-        if self.player.invuln <= 0 or int(self.t * 20) % 2 == 0:
+        if self.player.star_timer > 0 or self.player.invuln <= 0 or int(self.t * 20) % 2 == 0:
+            if self.player.star_timer > 0:
+                rainbow = [
+                    (255, 224, 60),
+                    (80, 240, 255),
+                    (255, 110, 220),
+                    (120, 255, 130),
+                ][int(self.t * 16) % 4]
+                aura = pygame.Surface((76, 86), pygame.SRCALPHA)
+                pygame.draw.ellipse(aura, (*rainbow, 95), (4, 4, 68, 78))
+                surface.blit(aura, (int(self.player.x - cx - 38), int(self.player.y - 76 + sy)))
             hspr = self.engine.assets.get_hero_sprite(self.hero_id, self.player.pose, self.player.facing_left)
             surface.blit(hspr, (int(self.player.x - cx - 32), int(self.player.y - 64 + sy)))
 
@@ -715,6 +792,13 @@ class LevelScene(BaseScene):
             star_states=self.engine.state.get_level_stars(self.world_id, self.level_num),
             world_id=self.world_id,
         )
+        if self.player.star_timer > 0:
+            star_col = [(255, 224, 60), (80, 240, 255), (255, 110, 220), (120, 255, 130)][int(self.t * 14) % 4]
+            badge = pygame.Rect(520, 12, 240, 34)
+            pygame.draw.rect(surface, (20, 14, 34), badge, border_radius=10)
+            pygame.draw.rect(surface, star_col, badge, 2, border_radius=10)
+            st_txt = get_font(18, bold=True).render(f"STELLA INVINCIBILE {self.player.star_timer:.1f}s", True, star_col)
+            surface.blit(st_txt, st_txt.get_rect(center=badge.center))
         self.cutscene.render(surface)
 
         if self.paused:
