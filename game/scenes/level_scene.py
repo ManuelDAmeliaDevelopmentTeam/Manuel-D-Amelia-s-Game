@@ -462,7 +462,7 @@ class LevelScene(BaseScene):
 
         if self.level_num == 10:
             if self.world_id == 14:
-                self.cutscene.start("ending_rescue", on_done=lambda: self.engine.switch_scene("ending"))
+                self.cutscene.start("ending_rescue", on_done=lambda: self.engine.switch_scene("outro_video", {"replay": False}))
                 return
             cs_id = f"world_clear_{self.world_id}"
             next_w = min(14, self.world_id + 1)

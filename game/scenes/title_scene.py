@@ -44,6 +44,7 @@ class TitleScene(BaseScene):
                 self.save_summary = ""
         self.menu_items.append(("crew", "LA COMPAGNIA (14 AMICI)"))
         self.menu_items.append(("intro", "GUARDA L'INTRO"))
+        self.menu_items.append(("outro_video", "GUARDA IL FINALE"))
         self.menu_items.append(("settings", "IMPOSTAZIONI"))
         self.menu_items.append(("quit", "ESCI"))
         self.selected = 0
@@ -70,7 +71,7 @@ class TitleScene(BaseScene):
                     self._activate(action)
 
     def _btn_rect(self, idx: int) -> pygame.Rect:
-        return pygame.Rect(440, 316 + idx * 54, 400, 44)
+        return pygame.Rect(440, 310 + idx * 48, 400, 40)
 
     def _activate(self, action: str) -> None:
         self.engine.audio.play_sfx("coin")
@@ -82,6 +83,8 @@ class TitleScene(BaseScene):
             self.show_crew = True
         elif action == "intro":
             self.engine.switch_scene("intro", {"replay": True})
+        elif action == "outro_video":
+            self.engine.switch_scene("outro_video", {"replay": True})
         elif action == "settings":
             self.settings_ui.open()
         elif action == "quit":

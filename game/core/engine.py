@@ -74,12 +74,14 @@ class GameEngine:
         from game.scenes.ending_scene import EndingScene
         from game.scenes.intro_scene import IntroScene
         from game.scenes.level_scene import LevelScene
+        from game.scenes.outro_scene import OutroScene
         from game.scenes.title_scene import TitleScene
         from game.scenes.world_map_scene import WorldMapScene
 
         self.scenes = {
             "title": TitleScene(self),
             "intro": IntroScene(self),
+            "outro_video": OutroScene(self),
             "world_map": WorldMapScene(self),
             "level": LevelScene(self),
             "bonus_room": BonusRoomScene(self),

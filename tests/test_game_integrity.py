@@ -390,6 +390,37 @@ class TestGame2DIntegrity(unittest.TestCase):
         self.engine._pending_switch = None
         self.engine.switch_scene("title", instant=True)
 
+    def test_outro_cinematic_structure_and_flow(self) -> None:
+        import json
+
+        data_path = Path(__file__).resolve().parent.parent / "data" / "outro_cinematic.json"
+        script = json.loads(data_path.read_text(encoding="utf-8"))
+
+        speakers = {ln["speaker"] for ln in script["call_reunion"]}
+        self.assertEqual(speakers, EXPECTED_CHARACTERS)
+        self.assertIn("MANUEL! BASTA GIOCARE, ADESSO ANDIAMO AL SUPERMERCATO", script["sabwilly_line"])
+        self.assertTrue(script["manuel_scream"].startswith("NOOOO"))
+
+        # Titolo deve permettere di guardare sia l'intro che il finale
+        self.engine._pending_switch = None
+        self.engine.switch_scene("title", instant=True)
+        actions = [a for a, _ in self.engine.current_scene.menu_items]
+        self.assertIn("intro", actions)
+        self.assertIn("outro_video", actions)
+
+        for replay, expected_next in ((False, "ending"), (True, "title")):
+            self.engine._pending_switch = None
+            self.engine.switch_scene("outro_video", {"replay": replay}, instant=True)
+            sc = self.engine.current_scene
+            guard = 0
+            while not sc.finished and guard < 4000:
+                sc.update(0.2)
+                sc.render(self.engine.screen)
+                guard += 1
+            self.assertTrue(sc.finished)
+            self.assertEqual(sc.visited, ["call_reunion", "sabwilly_enter", "manuel_scream", "teaser_card"])
+            self.assertEqual(self.engine._pending_switch[0], expected_next)
+
 
 if __name__ == "__main__":
     unittest.main()

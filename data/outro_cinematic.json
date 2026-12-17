@@ -1,0 +1,26 @@
+{
+  "_doc": "Copione del video finale (scena 'outro_video', file game/scenes/outro_scene.py). Fasi: call_reunion -> sabwilly_enter -> manuel_scream -> teaser_card.",
+  "call_title": "# call-vocale  •  La Compagnia Riunita!",
+  "call_reunion": [
+    {"speaker": "manuel_damelia", "text": "CE L'ABBIAMO FATTA!! Tutti e 14 di nuovo insieme in chiamata, finalmente amici come prima!"},
+    {"speaker": "sardina", "text": "Grazie a tutti ragazzi, e grazie al mio eroe Ruggio! Niente più castelli a Predappio, promesso!"},
+    {"speaker": "ruggio", "text": "(Voce DMAX) Ahahah Sardi, squadra imbattibile! E niente più faide tra server, siamo una famiglia!"},
+    {"speaker": "dario", "text": "Scusatemi ancora ragazzi... ho fatto una follia. Sono felice che siamo tutti uniti."},
+    {"speaker": "sandy", "text": "Pace fatta! Garfield ha già sfornato lasagne per tutta la compagnia!"},
+    {"speaker": "nadir", "text": "Questo sì che è un finale da montaggio epico! Zero tagli, solo amicizia!"},
+    {"speaker": "nova", "text": "Stavolta la chitarra la suono qui in call per festeggiare con tutti voi!"},
+    {"speaker": "leo", "text": "Vittoria reale! Anche la Principessa Pesce sta ballando!"},
+    {"speaker": "fabeeo", "text": "BIG YAHUUUU!! Questa va dritta negli annali di Twitch!", "sfx": "big_yahu"},
+    {"speaker": "lolluz", "text": "Serata leggendaria in Just Chatting, ragazzi!"},
+    {"speaker": "shoy", "text": "Tutto perfetto. Proprio tuff."},
+    {"speaker": "karl", "text": "La nostra Compagnia è più forte degli Avengers!"},
+    {"speaker": "jacopo", "text": "Sto già registrando il video finale, sarà il mio miglior gameplay!"},
+    {"speaker": "manueltrack", "text": "*AIRHORN* TUTTI INSIEMEEEE! Non ci separerà mai più nessu—", "sfx": "airhorn"}
+  ],
+  "sabwilly_line": "MANUEL! BASTA GIOCARE, ADESSO ANDIAMO AL SUPERMERCATO...",
+  "manuel_scream": "NOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+  "teaser": {
+    "title": "FINE DEL PRIMO CAPITOLO...",
+    "subtitle": "Prossimamente: Manuel D'Amelia 2 — L'Odissea al Supermercato!"
+  }
+}
