@@ -128,9 +128,9 @@ def build_level(world_id: int, level_num: int) -> LevelData:
     enemy_pool = spec["base_enemies"]
 
     if is_boss_level:
-        cols = 112 + ((world_id % 3) * 4)
+        cols = 200 + ((world_id % 3) * 8)
     else:
-        cols = max(96, 98 + (level_num - 1) * 4 + rng.randint(-2, 7))
+        cols = max(195, 198 + (level_num - 1) * 8 + rng.randint(-4, 14))
 
     grid = [["" for _ in range(cols)] for _ in range(LEVEL_ROWS)]
     base_g = 13 if level_num % 2 == 1 else rng.choice([12, 13])
@@ -566,7 +566,7 @@ def build_level(world_id: int, level_num: int) -> LevelData:
             continue
         grid[gr - 3][pc_e] = "E"
         placed_eblocks.append(pc_e)
-        if len(placed_eblocks) >= 3:
+        if len(placed_eblocks) >= 5:
             break
     if not placed_eblocks:
         # Fallback garantito nella pianura iniziale (colonna 7..9)
@@ -580,9 +580,9 @@ def build_level(world_id: int, level_num: int) -> LevelData:
 
     # Checkpoints su terreno solido riga 13
     cp_cols = (
-        [gauntlet_end - 2]
+        [gauntlet_end // 2, gauntlet_end - 2]
         if is_boss_level
-        else ([gauntlet_end // 2] if level_num == 1 else [gauntlet_end // 3, (gauntlet_end * 2) // 3])
+        else [gauntlet_end // 4, gauntlet_end // 2, (gauntlet_end * 3) // 4]
     )
     checkpoints: list[tuple[float, float]] = []
     for cpc in cp_cols:
