@@ -138,9 +138,12 @@ class TestGame2DIntegrity(unittest.TestCase):
         self.assertIn(180.0, angles_seen)  # Ha camminato a testa in giù sul soffitto!
         self.assertTrue(90.0 in angles_seen or 270.0 in angles_seen)
 
-        # 4. Blocco '!' ("E") -> "X" e Stellina invincibilità (immune a tutto tranne il void)
+        # 4. Blocco '!' ("E") -> "X" nelle pianure (con terreno "G" sotto) e Stellina invincibilità
         lvl_e = build_level(1, 2)
-        self.assertTrue(any(lvl_e.grid[r][c] == "E" for r in range(15) for c in range(lvl_e.cols)))
+        eblock_coords = [(r, c) for r in range(15) for c in range(lvl_e.cols) if lvl_e.grid[r][c] == "E"]
+        self.assertGreaterEqual(len(eblock_coords), 1)
+        for er, ec in eblock_coords:
+            self.assertEqual(lvl_e.grid[er + 3][ec], "G")
         e_lvl = LevelData(world_id=1, level_num=1, cols=10, rows=15)
         e_lvl.grid = [["" for _ in range(10)] for _ in range(15)]
         e_lvl.grid[6][4] = "E"
@@ -468,6 +471,22 @@ class TestGame2DIntegrity(unittest.TestCase):
             self.assertTrue(sc.finished)
             self.assertEqual(sc.visited, ["call_reunion", "sabwilly_enter", "manuel_scream", "teaser_card"])
             self.assertEqual(self.engine._pending_switch[0], expected_next)
+
+    def test_world_clear_recruitment_mini_cutscene(self) -> None:
+        for wid in (1, 5, 11):
+            self.engine._pending_switch = None
+            self.engine.switch_scene("world_clear", {"world_id": wid, "next_world": wid + 1}, instant=True)
+            sc = self.engine.current_scene
+            stages_seen = set()
+            guard = 0
+            while self.engine._pending_switch is None and guard < 600:
+                stages_seen.add(sc.stage)
+                sc.update(0.1)
+                sc.render(self.engine.screen)
+                guard += 1
+            self.assertEqual(stages_seen, {"approach", "talk", "depart"})
+            self.assertEqual(self.engine._pending_switch[0], "world_map")
+            self.assertEqual(self.engine._pending_switch[1]["world_id"], wid + 1)
 
 
 if __name__ == "__main__":

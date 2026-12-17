@@ -248,7 +248,7 @@ def build_level(world_id: int, level_num: int) -> LevelData:
             _add_pillar(grid, c + pit_w, br_r, 15)
             hi_r = br_r - rng.randint(3, 4)
             _add_bridge(grid, c + 4, c + pit_w, hi_r)
-            grid[hi_r][c + 2 + pit_w // 2] = "E"
+            grid[hi_r][c + 2 + pit_w // 2] = "Q"
             if 1 not in star_placed and c > gauntlet_end // 2:
                 coins.append(CoinObject((c + 2 + pit_w // 2) * TILE_SIZE + 24, (hi_r - 2) * TILE_SIZE, star_index=1))
                 star_placed.add(1)
@@ -371,7 +371,7 @@ def build_level(world_id: int, level_num: int) -> LevelData:
             isl_rows = [rng.randint(9, 11), rng.randint(6, 8), rng.randint(9, 11)]
             for idx_i, (isl_c, isl_r) in enumerate([(c + 3, isl_rows[0]), (c + 7, isl_rows[1]), (c + 11, isl_rows[2])]):
                 for k in range(3):
-                    grid[isl_r][isl_c + k] = "E" if (k == 1 and idx_i == 1) else "B"
+                    grid[isl_r][isl_c + k] = "Q" if (k == 1 and idx_i == 1) else "B"
                 coins.append(CoinObject((isl_c + 1) * TILE_SIZE + 24, (isl_r - 2) * TILE_SIZE))
             coins.append(CoinObject((c + 6) * TILE_SIZE, (isl_rows[1] - 1) * TILE_SIZE, is_pink_parry=True))
             if 1 not in star_placed:
@@ -480,7 +480,7 @@ def build_level(world_id: int, level_num: int) -> LevelData:
             br_k = base_step - 5
             for bc in range(c + 7, c + 12):
                 grid[br_k][bc] = "B"
-            grid[br_k][c + 9] = "E"
+            grid[br_k][c + 9] = "Q"
             decorations.append(("fire", (c + 2) * TILE_SIZE + 16, base_step * TILE_SIZE))
             if rng.random() < spec["saw_bias"]:
                 saws.append(SawHazard(x=(c + 9) * TILE_SIZE, y=(br_k + 2) * TILE_SIZE, dx=110.0, dy=0.0, speed=2.3))
@@ -495,7 +495,7 @@ def build_level(world_id: int, level_num: int) -> LevelData:
             r2 = rng.choice([6, 7])
             _add_bridge(grid, c + 1, c + 5, r1)
             _add_bridge(grid, c + 6, c + span - 1, r2)
-            grid[r2][c + span // 2 + 1] = "E"
+            grid[r2][c + span // 2 + 1] = "Q"
             decorations.append(("crate", (c + 2) * TILE_SIZE + 24, cur_g * TILE_SIZE))
             _spawn_fruit_arc(coins, c + 2, max(3, span - 5), r1 - 1)
             enemies.append(EnemySpawn(ek1, (c + span // 2) * TILE_SIZE, cur_g * TILE_SIZE))
@@ -536,9 +536,36 @@ def build_level(world_id: int, level_num: int) -> LevelData:
             plat_r = rng.choice([8, 9])
             if ec + 2 < gauntlet_end - 2 and grid[plat_r][ec] == "" and grid[plat_r][ec + 1] == "":
                 grid[plat_r][ec] = "B"
-                grid[plat_r][ec + 1] = "E" if rng.random() < 0.5 else "B"
+                grid[plat_r][ec + 1] = "B"
                 enemies.append(EnemySpawn("wall_crawler", ec * TILE_SIZE + 24, plat_r * TILE_SIZE))
                 occupied_cols.add(ec)
+
+    # Posiziona blocchi '!' ("E") SOLO nelle pianure solide a portata facile di testata (ground_r - 3)
+    plain_candidates: list[tuple[int, int]] = []
+    for pc_e in range(8, gauntlet_end - 4):
+        if any(abs(pc_e - pcol) <= 2 for pcol in portal_cols):
+            continue
+        for gr in (11, 12, 13):
+            if (
+                grid[gr][pc_e - 1] == "G"
+                and grid[gr][pc_e] == "G"
+                and grid[gr][pc_e + 1] == "G"
+                and all(grid[rr][pc_e] == "" for rr in range(max(0, gr - 4), gr))
+            ):
+                plain_candidates.append((pc_e, gr))
+                break
+    placed_eblocks: list[int] = []
+    rng.shuffle(plain_candidates)
+    for pc_e, gr in plain_candidates:
+        if any(abs(pc_e - prev_c) < 10 for prev_c in placed_eblocks):
+            continue
+        grid[gr - 3][pc_e] = "E"
+        placed_eblocks.append(pc_e)
+        if len(placed_eblocks) >= 3:
+            break
+    if not placed_eblocks:
+        # Fallback garantito nella pianura iniziale (colonna 7..9)
+        grid[10][8] = "E"
 
     # Guarantee Star Coins 0 & 1 exist in main level (Star Coin 2 = Bonus Minigame Room!)
     for sidx, fx in ((0, rng.randint(18, 28) * TILE_SIZE), (1, max(30, gauntlet_end - rng.randint(10, 18)) * TILE_SIZE)):

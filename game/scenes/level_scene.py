@@ -521,10 +521,9 @@ class LevelScene(BaseScene):
             if self.world_id == 14:
                 self.cutscene.start("ending_rescue", on_done=lambda: self.engine.switch_scene("outro_video", {"replay": False}))
                 return
-            cs_id = f"world_clear_{self.world_id}"
             next_w = min(14, self.world_id + 1)
             self.engine.state.selected_hero_override = None
-            self.engine.switch_scene("world_map", {"world_id": next_w, "level_num": 1, "play_cutscene": cs_id})
+            self.engine.switch_scene("world_clear", {"world_id": self.world_id, "next_world": next_w})
         else:
             self.engine.switch_scene("world_map", {"world_id": self.world_id, "level_num": self.level_num + 1})
 
@@ -797,7 +796,7 @@ class LevelScene(BaseScene):
             badge = pygame.Rect(520, 12, 240, 34)
             pygame.draw.rect(surface, (20, 14, 34), badge, border_radius=10)
             pygame.draw.rect(surface, star_col, badge, 2, border_radius=10)
-            st_txt = get_font(18, bold=True).render(f"STELLA INVINCIBILE {self.player.star_timer:.1f}s", True, star_col)
+            st_txt = get_font(18).render(f"STELLA INVINCIBILE {self.player.star_timer:.1f}s", True, star_col)
             surface.blit(st_txt, st_txt.get_rect(center=badge.center))
         self.cutscene.render(surface)
 
